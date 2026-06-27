@@ -1,0 +1,51 @@
+# Secrets and local configuration
+config.php
+config.json
+config.local.json
+.env
+.env.*
+!.env.example
+
+# Runtime data
+data/admin/
+data/private/
+data/runtime/
+runtime-error.log
+php_errors.log
+*.log
+
+# Shop runtime state and backups
+modules/shop/cache/shop-config.php
+modules/shop/cache/backups/*
+!modules/shop/cache/backups/.gitkeep
+
+# Local databases, dumps and backups
+*.sqlite
+*.sqlite3
+*.sql
+*.dump
+*.bak
+*.backup
+*.old
+
+# Temporary files and local servers
+/tmp/
+/temp/
+/cache/
+.local-php-server.pid
+.codex-*
+
+# Dependencies and development tools
+vendor/
+composer.phar
+node_modules/
+.phpunit.result.cache
+.kilocode/
+.vscode/
+.idea/
+*.sublime-*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

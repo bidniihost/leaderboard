@@ -1,0 +1,5465 @@
+/*
+  CS2 WeaponPaints - iOS Premium Skins Engine
+  - Minimalist White/Black contrast, Subtle blurs, Native Apple feel
+*/
+
+:root {
+    --glow-strength: 0.15;
+    /* Rarity Palette - iOS Soft Tones */
+    --rarity-common: #8E8E93;
+    --rarity-uncommon: #007AFF;
+    --rarity-rare: #5E5CE6;
+    --rarity-mythical: #AF52DE;
+    --rarity-legendary: #FF2D55;
+    --rarity-ancient: #FF3B30;
+    --rarity-gold: #FFD60A;
+}
+
+/* ===== LAYOUT WRAPPER ===== */
+.content-wrapper {
+    max-width: 1300px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.skins-page-shell {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* ===== FIXED SKINS GRID ===== */
+.skins-grid-full {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+
+@media (max-width: 768px) {
+    .skins-grid-full {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+        padding: 10px 0;
+    }
+}
+
+.skins-grid-full>div {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+}
+
+/* ===== WEAPON CARD: iOS Redesign ===== */
+.weapon-card {
+    background: linear-gradient(180deg, rgba(40, 40, 45, 0.9) 0%, rgba(25, 25, 28, 0.95) 100%);
+    border: 0.5px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Inner border effect for depth */
+.weapon-card::before {
+    content: '';
+    position: absolute;
+    inset: 0.5px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 19px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.weapon-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    background: linear-gradient(180deg, rgba(50, 50, 55, 0.95) 0%, rgba(35, 35, 38, 1) 100%);
+    border-color: var(--rarity-color);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(10, 132, 255, 0.15), 0 0 0 1px var(--rarity-color);
+}
+
+/* iOS Rarity Accent (Subtle Dot/Indicator) */
+.weapon-card::after {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--rarity-color);
+    box-shadow: 0 0 12px var(--rarity-color), 0 0 4px var(--rarity-color);
+    z-index: 10;
+    border: 2px solid rgba(0, 0, 0, 0.3);
+}
+
+/* Card Rarity Variables */
+.rarity-common {
+    --rarity-color: var(--rarity-common);
+}
+
+.rarity-uncommon {
+    --rarity-color: var(--rarity-uncommon);
+}
+
+.rarity-rare {
+    --rarity-color: var(--rarity-rare);
+}
+
+.rarity-mythical {
+    --rarity-color: var(--rarity-mythical);
+}
+
+.rarity-legendary {
+    --rarity-color: var(--rarity-legendary);
+}
+
+.rarity-ancient {
+    --rarity-color: var(--rarity-ancient);
+}
+
+.rarity-gold {
+    --rarity-color: var(--rarity-gold);
+}
+
+/* Image Container */
+.weapon-card-image {
+    position: relative;
+    padding: 20px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-skin-preview {
+    position: relative;
+}
+
+.weapon-attachment-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.weapon-sticker,
+.weapon-keychain {
+    position: absolute;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.38));
+}
+
+.weapon-sticker {
+    width: clamp(18px, 11%, 34px);
+    aspect-ratio: 1 / 1;
+}
+
+.weapon-keychain {
+    width: clamp(24px, 15%, 42px);
+    right: 18%;
+    bottom: 16%;
+    transform: rotate(8deg);
+}
+
+/* Final skins page override */
+body.skins-page .main-content {
+    min-height: auto !important;
+    padding-bottom: 54px !important;
+}
+
+body.skins-page .skins-page-shell {
+    padding-top: 0 !important;
+    padding-bottom: 40px !important;
+}
+
+body.skins-page .content-wrapper {
+    min-height: auto !important;
+    padding-top: 8px !important;
+    padding-bottom: 24px !important;
+}
+
+body.skins-page .skins-layout-row {
+    align-items: flex-start !important;
+    min-height: auto !important;
+}
+
+body.skins-page .skins-grid-full {
+    padding-top: 0 !important;
+    align-content: start !important;
+}
+
+body.skins-page .skins-sidebar-col .weapons-menu-container {
+    top: 96px !important;
+    border-radius: 22px !important;
+    background: linear-gradient(180deg, rgba(16, 19, 27, 0.98), rgba(11, 14, 20, 0.98)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22) !important;
+}
+
+body.skins-page .skins-sidebar-col .sideBtn {
+    min-height: 52px !important;
+    border-radius: 16px !important;
+    background: rgba(255, 255, 255, 0.025) !important;
+    color: rgba(236, 240, 247, 0.84) !important;
+}
+
+body.skins-page .skins-sidebar-col .sideBtn:hover {
+    transform: none !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+body.skins-page .skins-sidebar-col .sideBtn.active-side {
+    background: linear-gradient(180deg, rgba(42, 45, 54, 0.98), rgba(20, 23, 30, 0.98)) !important;
+    color: #f4f7fb !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(103, 182, 255, 0.14) inset !important;
+}
+
+body.skins-page #patternFloat {
+    user-select: none;
+}
+
+.weapon-sticker--slot-1 {
+    left: 24%;
+    top: 34%;
+}
+
+.weapon-sticker--slot-2 {
+    left: 40%;
+    top: 28%;
+}
+
+.weapon-sticker--slot-3 {
+    left: 56%;
+    top: 36%;
+}
+
+.weapon-sticker--slot-4 {
+    left: 69%;
+    top: 27%;
+}
+
+.weapon-attachment-layer--modal .weapon-sticker {
+    width: clamp(22px, 10%, 42px);
+}
+
+.weapon-attachment-layer--modal .weapon-keychain {
+    width: clamp(30px, 13%, 54px);
+    right: 20%;
+    bottom: 18%;
+}
+
+.weapon-img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.25));
+    transition: var(--transition-bounce);
+}
+
+.weapon-card:hover .weapon-img {
+    transform: scale(1.08) translateY(-5px);
+}
+
+/* Card Content */
+.weapon-card-info {
+    padding: 16px 20px;
+    border-top: 0.5px solid var(--border-main);
+}
+
+.weapon-accessory-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+
+.weapon-accessory-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ===== Awesome Minimal Skins Surface ===== */
+.skins-page-shell,
+.skins-page-wrapper,
+.skins-content-shell {
+    background: transparent !important;
+}
+
+.skins-page-shell {
+    position: relative;
+    padding-bottom: 28px;
+}
+
+.skins-page-shell::before {
+    content: "";
+    position: absolute;
+    inset: -12px 0 0;
+    background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.025), transparent 34%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent 22%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.skins-page-shell > * {
+    position: relative;
+    z-index: 1;
+}
+
+.content-wrapper {
+    max-width: 1280px;
+}
+
+.weapons-menu-container,
+.weapon-card,
+.modal-content {
+    border-radius: 8px !important;
+    background: rgba(24, 24, 24, 0.88) !important;
+    border: 1px solid rgba(255, 255, 255, 0.085) !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.weapon-card {
+    transition: background .16s ease, border-color .16s ease;
+}
+
+.weapon-card::before {
+    display: none;
+}
+
+.weapon-card:hover {
+    transform: none;
+    background: rgba(30, 30, 30, 0.94) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    box-shadow: none !important;
+}
+
+.weapon-card::after {
+    width: 7px;
+    height: 7px;
+    top: 12px;
+    left: 12px;
+    box-shadow: none;
+    border: 0;
+}
+
+.weapon-img,
+.weapon-card:hover .weapon-img {
+    transform: none;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.28));
+}
+
+.weapon-card-info {
+    padding: 14px 16px;
+    border-top-color: rgba(255, 255, 255, 0.075);
+}
+
+.sideBtn,
+.category-tab,
+.btn-back-sidebar,
+.modal-sidebar-category {
+    border-radius: 8px !important;
+}
+
+@media (max-width: 768px) {
+    .weapon-card-image {
+        height: 140px;
+        padding: 12px;
+    }
+
+    .weapon-card-info {
+        padding: 12px;
+    }
+
+    .weapon-skin-title {
+        font-size: 0.9rem;
+    }
+
+    .weapon-paint-title {
+        font-size: 0.7rem;
+    }
+}
+
+.weapon-skin-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+    letter-spacing: -0.4px;
+}
+
+.weapon-paint-title {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+/* iOS Sidebar Styling */
+.weapons-menu-container {
+    background: var(--bg-surface);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.8);
+    border: 0.5px solid var(--border-main);
+    border-radius: var(--radius-lg);
+    padding: 12px;
+    width: 200px;
+    position: sticky;
+    top: 100px;
+    box-shadow: var(--shadow-premium);
+}
+
+.weapons-menu-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 12px 0 6px 12px;
+}
+
+.sideBtn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 14px;
+    background: transparent;
+    border: none;
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: var(--transition-spring);
+    position: relative;
+    overflow: hidden;
+}
+
+.sideBtn:hover {
+    background: rgba(120, 120, 128, 0.1);
+    transform: translateX(4px);
+}
+
+.sideBtn.active-side {
+    background: var(--text-primary);
+    color: var(--bg-deep) !important;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+}
+
+.sideBtnImg,
+.sideBtnI {
+    width: 20px;
+    height: 20px;
+    transition: var(--transition-smooth);
+    filter: brightness(0) invert(var(--icon-invert));
+    color: var(--text-primary);
+}
+
+.sideBtn.active-side .sideBtnImg,
+.sideBtn.active-side .sideBtnI {
+    filter: brightness(0);
+    /* Pure black for maximum contrast on white background */
+    transform: scale(1.1);
+}
+
+.menu-divider {
+    height: 0.5px;
+    background: var(--border-main);
+    margin: 8px 12px;
+}
+
+/* iOS Segmented Control (Team Selection) */
+.team-selection-group {
+    display: flex;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    padding: 3px;
+    gap: 3px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.team-btn-equip {
+    flex: 1;
+    height: 32px;
+    border-radius: 16px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none !important;
+    background: transparent !important;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-check:checked+.team-btn-equip {
+    background: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Specific adjustment for selection colors */
+.btn-check:checked+.team-btn-equip.btn-t {
+    background: linear-gradient(135deg, #FF9500 0%, #FF6B00 100%) !important;
+    box-shadow: 0 4px 15px rgba(255, 149, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+}
+
+.btn-check:checked+.team-btn-equip.btn-t::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.btn-check:checked+.team-btn-equip.btn-ct {
+    background: linear-gradient(135deg, #0A84FF 0%, #0066CC 100%) !important;
+    box-shadow: 0 4px 15px rgba(10, 132, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+}
+
+.btn-check:checked+.team-btn-equip.btn-ct::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.team-logo {
+    width: 18px;
+    height: 18px;
+    opacity: 0.5;
+    transition: all 0.25s ease;
+    filter: grayscale(1) brightness(2);
+}
+
+.btn-check:checked+.team-btn-equip .team-logo {
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+/* Mobile Bottom Nav (iOS Style) */
+.mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-surface);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.8);
+    border-top: 0.5px solid var(--border-main);
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0 calc(env(safe-area-inset-bottom) + 8px);
+    z-index: 2000;
+}
+
+.mobile-nav-item {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.65rem;
+    font-weight: 500;
+}
+
+.mobile-nav-item.active-side,
+.mobile-nav-item:active {
+    color: var(--accent-primary);
+}
+
+.mobile-nav-item img,
+.mobile-nav-item i {
+    width: 22px;
+    height: 22px;
+    filter: brightness(0) invert(var(--icon-invert));
+}
+
+.mobile-nav-item.active-side img,
+.mobile-nav-item.active-side i {
+    filter: none;
+    /* Let the primary color show */
+}
+
+/* Floating Actions: iOS style buttons */
+.revert,
+.settings {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(120, 120, 128, 0.15);
+    border: 0.5px solid var(--border-main);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    z-index: 10;
+}
+
+.loading-spinner {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-smooth);
+    border-radius: var(--radius-lg);
+}
+
+.loading-spinner.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loading-spinner i {
+    font-size: 1.5rem;
+    color: var(--accent-primary);
+}
+
+.revert {
+    right: 52px;
+    /* Offset from settings */
+}
+
+.revert:hover,
+.settings:hover {
+    background: var(--accent-primary);
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+/* Dual Skin: Clean Layout */
+.weapon-card.dual-skin .secondary-skin-wrapper {
+    background: rgba(120, 120, 128, 0.05);
+    border: none;
+    border-top: 0.5px solid var(--border-main);
+}
+
+.secondary-skin-info .weapon-skin-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Theme variable for icons */
+.dark-theme {
+    --theme-invert: 0;
+}
+
+/* 2026 catalog refresh */
+.skins-grid-full {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 22px;
+    align-items: start;
+}
+
+.grid-span-all {
+    grid-column: 1 / -1;
+}
+
+.weapon-card-wrapper {
+    width: 100%;
+    min-width: 0;
+}
+
+.weapon-card {
+    background:
+        radial-gradient(circle at top left, rgba(255, 167, 38, 0.14), transparent 34%),
+        linear-gradient(180deg, rgba(23, 26, 33, 0.98) 0%, rgba(11, 14, 19, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    position: relative;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.34);
+    cursor: pointer;
+}
+
+.weapon-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    pointer-events: none;
+}
+
+.weapon-card::after {
+    width: 100%;
+    height: 4px;
+    top: auto;
+    left: 0;
+    bottom: 0;
+    border-radius: 0;
+    box-shadow: none;
+    border: 0;
+    opacity: 0.95;
+}
+
+.weapon-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+.weapon-card-image {
+    position: relative;
+    height: 210px;
+    padding: 26px 22px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.08), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(100, 160, 255, 0.08), transparent 34%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0));
+}
+
+.weapon-card-image::after {
+    content: "";
+    position: absolute;
+    inset: auto 18px 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+}
+
+.weapon-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.38));
+    transition: transform 0.28s ease, filter 0.28s ease;
+}
+
+.weapon-card:hover .weapon-img {
+    transform: scale(1.06) rotate(-1deg);
+    filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.5));
+}
+
+.weapon-card-info {
+    padding: 18px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: none;
+}
+
+.weapon-card-info.text-center {
+    text-align: left !important;
+}
+
+.weapon-card-info .mt-3 {
+    margin-top: auto !important;
+}
+
+.weapon-skin-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #f5f7fb;
+    margin: 0;
+    letter-spacing: -0.03em;
+}
+
+.weapon-paint-title {
+    font-size: 0.82rem;
+    color: rgba(220, 226, 236, 0.68);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.weapon-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.weapon-card-subtitle {
+    color: rgba(214, 222, 233, 0.7);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.weapon-card-tag {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #f4f7fb;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.weapon-card-hint {
+    color: rgba(214, 222, 233, 0.58);
+    font-size: 0.82rem;
+}
+
+.skin-picker-card .weapon-card-info {
+    min-height: 132px;
+}
+
+.skin-picker-image {
+    height: 230px;
+}
+
+.skin-team-group {
+    margin: 2px 0 0;
+}
+
+.skins-toolbar,
+.accessory-toolbar {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 20px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(31, 36, 46, 0.96), rgba(17, 20, 27, 0.98));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
+}
+
+.skins-toolbar-copy {
+    min-width: 0;
+}
+
+.skins-toolbar-eyebrow {
+    color: rgba(255, 196, 101, 0.9);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.skins-toolbar-title {
+    color: #f7f9fd;
+    font-size: clamp(1.35rem, 2vw, 1.9rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    text-transform: capitalize;
+}
+
+.skins-toolbar-subtitle {
+    color: rgba(219, 226, 235, 0.72);
+    font-size: 0.92rem;
+}
+
+.skins-toolbar-search {
+    width: min(340px, 100%);
+}
+
+.skins-toolbar .form-control,
+.accessory-toolbar .form-select {
+    min-height: 50px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f7f9fd;
+}
+
+.skins-toolbar .form-control::placeholder {
+    color: rgba(214, 222, 233, 0.45);
+}
+
+.skins-empty-state,
+.load-more-row {
+    padding: 10px 0 4px;
+}
+
+.skins-empty-state {
+    border: 1px dashed rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 48px 20px;
+    text-align: center;
+}
+
+.skins-empty-state h4 {
+    color: #f7f9fd;
+    margin-bottom: 10px;
+}
+
+.skins-empty-state p {
+    color: rgba(214, 222, 233, 0.62);
+    margin: 0;
+}
+
+.loading-spinner {
+    border-radius: 24px;
+}
+
+.settings,
+.revert {
+    top: 14px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(24, 28, 36, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f5f7fb;
+    backdrop-filter: blur(12px);
+}
+
+.settings {
+    right: 14px;
+}
+
+.revert {
+    right: 58px;
+}
+
+.revert:hover,
+.settings:hover {
+    background: rgba(255, 196, 101, 0.14);
+    border-color: rgba(255, 196, 101, 0.5);
+    color: #ffcf77;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+}
+
+.team-selection-group {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 18px;
+    padding: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.team-btn-equip {
+    height: 36px;
+    border-radius: 14px !important;
+}
+
+.btn-check:checked+.team-btn-equip.btn-t::after,
+.btn-check:checked+.team-btn-equip.btn-ct::after {
+    content: '\2713';
+}
+
+.weapons-menu-container {
+    width: 218px;
+    padding: 14px;
+    border-radius: 24px;
+    background: linear-gradient(180deg, rgba(23, 26, 33, 0.95) 0%, rgba(12, 15, 20, 0.98) 100%);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+}
+
+.sideBtn {
+    border-radius: 14px;
+    padding: 12px 14px;
+}
+
+.sideBtn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(6px);
+}
+
+.sideBtn.active-side {
+    background: linear-gradient(180deg, rgba(60, 64, 78, 0.98), rgba(30, 33, 40, 0.98));
+    color: #f4f7fb !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.btn-back-sidebar {
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+@media (max-width: 991px) {
+    .skins-grid-full {
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 16px;
+    }
+
+    .skins-toolbar,
+    .accessory-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .skins-toolbar-search {
+        width: 100%;
+    }
+}
+
+/* Skins navigation v4: a light floating index instead of an admin-like panel. */
+@media (min-width: 992px) {
+    body.skins-page .skins-layout-row {
+        grid-template-columns: 210px minmax(0, 1fr) !important;
+        gap: 24px !important;
+    }
+
+    body.skins-page .skins-sidebar-col,
+    body.skins-page .skins-sidebar-col .weapons-menu-container {
+        width: 210px !important;
+    }
+
+    body.skins-page .skins-sidebar-col .weapons-menu-container {
+        top: 92px !important;
+        padding: 4px !important;
+        overflow: visible !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    body.skins-page .skins-sidebar-col .weapons-menu-title {
+        margin: 12px 12px 7px !important;
+        color: rgba(255,255,255,.36) !important;
+        font-size: .64rem !important;
+        letter-spacing: .15em !important;
+    }
+
+    body.skins-page .skins-sidebar-col .sideBtn,
+    body.skins-page .skins-sidebar-col .btn-back-sidebar {
+        min-height: 46px !important;
+        margin: 3px 0 !important;
+        padding: 10px 12px !important;
+        gap: 12px !important;
+        border: 1px solid transparent !important;
+        border-radius: 13px !important;
+        background: transparent !important;
+        color: rgba(244,246,251,.66) !important;
+        font-size: .88rem !important;
+        font-weight: 700 !important;
+        box-shadow: none !important;
+    }
+
+    body.skins-page .skins-sidebar-col .sideBtn:hover,
+    body.skins-page .skins-sidebar-col .btn-back-sidebar:hover {
+        color: #fff !important;
+        border-color: rgba(255,255,255,.07) !important;
+        background: rgba(255,255,255,.045) !important;
+        transform: translateX(2px) !important;
+    }
+
+    body.skins-page .skins-sidebar-col .sideBtn.active-side {
+        color: #fff !important;
+        border-color: rgba(255,255,255,.11) !important;
+        background: linear-gradient(90deg, rgba(255,255,255,.105), rgba(255,255,255,.035)) !important;
+        box-shadow: inset 2px 0 0 rgba(255,255,255,.92), 0 8px 24px rgba(0,0,0,.16) !important;
+        transform: none !important;
+    }
+
+    body.skins-page .skins-sidebar-col .sideBtnImg,
+    body.skins-page .skins-sidebar-col .sideBtnI,
+    body.skins-page .skins-sidebar-col .sideBtn.active-side .sideBtnImg,
+    body.skins-page .skins-sidebar-col .sideBtn.active-side .sideBtnI {
+        width: 20px !important;
+        min-width: 20px !important;
+        height: 20px !important;
+        font-size: .9rem !important;
+        filter: brightness(0) invert(1) !important;
+        color: #fff !important;
+        opacity: .76 !important;
+    }
+
+    body.skins-page .skins-sidebar-col .sideBtn.active-side .sideBtnImg,
+    body.skins-page .skins-sidebar-col .sideBtn.active-side .sideBtnI {
+        opacity: 1 !important;
+    }
+
+    body.skins-page .skins-sidebar-col .menu-divider {
+        height: 1px !important;
+        margin: 11px 9px !important;
+        background: linear-gradient(90deg, rgba(255,255,255,.09), transparent) !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .skins-grid-full {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .weapon-card {
+        border-radius: 18px;
+    }
+
+    .weapon-card::before,
+    .loading-spinner {
+        border-radius: 18px;
+    }
+
+    .weapon-card-image,
+    .skin-picker-image {
+        height: 158px;
+        padding: 18px 12px 12px;
+    }
+
+    .weapon-card-info {
+        padding: 14px 14px 16px;
+        gap: 8px;
+    }
+
+    .weapon-skin-title {
+        font-size: 0.92rem;
+    }
+
+    .weapon-paint-title,
+    .weapon-card-subtitle,
+    .weapon-card-tag,
+    .weapon-card-hint {
+        font-size: 0.72rem;
+    }
+}
+
+/* 2026 catalog refresh */
+.skins-grid-full {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 22px;
+    align-items: start;
+}
+
+.grid-span-all {
+    grid-column: 1 / -1;
+}
+
+.weapon-card-wrapper {
+    width: 100%;
+    min-width: 0;
+}
+
+.weapon-card {
+    background:
+        radial-gradient(circle at top left, rgba(255, 167, 38, 0.14), transparent 34%),
+        linear-gradient(180deg, rgba(23, 26, 33, 0.98) 0%, rgba(11, 14, 19, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    position: relative;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.34);
+    cursor: pointer;
+}
+
+.weapon-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    pointer-events: none;
+}
+
+.weapon-card::after {
+    width: 100%;
+    height: 4px;
+    top: auto;
+    left: 0;
+    bottom: 0;
+    border-radius: 0;
+    box-shadow: none;
+    border: 0;
+    opacity: 0.95;
+}
+
+.weapon-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+.weapon-card-image {
+    position: relative;
+    height: 210px;
+    padding: 26px 22px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.08), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(100, 160, 255, 0.08), transparent 34%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0));
+}
+
+.weapon-card-image::after {
+    content: "";
+    position: absolute;
+    inset: auto 18px 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+}
+
+.weapon-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.38));
+    transition: transform 0.28s ease, filter 0.28s ease;
+}
+
+.weapon-card:hover .weapon-img {
+    transform: scale(1.06) rotate(-1deg);
+    filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.5));
+}
+
+.weapon-card-info {
+    padding: 18px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: none;
+}
+
+.weapon-card-info.text-center {
+    text-align: left !important;
+}
+
+.weapon-card-info .mt-3 {
+    margin-top: auto !important;
+}
+
+.weapon-skin-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #f5f7fb;
+    margin: 0;
+    letter-spacing: -0.03em;
+}
+
+.weapon-paint-title {
+    font-size: 0.82rem;
+    color: rgba(220, 226, 236, 0.68);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.weapon-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.weapon-card-subtitle {
+    color: rgba(214, 222, 233, 0.7);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.weapon-card-tag {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #f4f7fb;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.weapon-card-hint {
+    color: rgba(214, 222, 233, 0.58);
+    font-size: 0.82rem;
+}
+
+.skin-picker-card .weapon-card-info {
+    min-height: 132px;
+}
+
+.skin-picker-image {
+    height: 230px;
+}
+
+.skin-team-group {
+    margin: 2px 0 0;
+}
+
+.skins-toolbar,
+.accessory-toolbar {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 20px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(31, 36, 46, 0.96), rgba(17, 20, 27, 0.98));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
+}
+
+.skins-toolbar-copy {
+    min-width: 0;
+}
+
+.skins-toolbar-eyebrow {
+    color: rgba(255, 196, 101, 0.9);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.skins-toolbar-title {
+    color: #f7f9fd;
+    font-size: clamp(1.35rem, 2vw, 1.9rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    text-transform: capitalize;
+}
+
+.skins-toolbar-subtitle {
+    color: rgba(219, 226, 235, 0.72);
+    font-size: 0.92rem;
+}
+
+.skins-toolbar-search {
+    width: min(340px, 100%);
+}
+
+.skins-toolbar .form-control,
+.accessory-toolbar .form-select {
+    min-height: 50px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f7f9fd;
+}
+
+.skins-toolbar .form-control::placeholder {
+    color: rgba(214, 222, 233, 0.45);
+}
+
+.skins-empty-state,
+.load-more-row {
+    padding: 10px 0 4px;
+}
+
+.skins-empty-state {
+    border: 1px dashed rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 48px 20px;
+    text-align: center;
+}
+
+.skins-empty-state h4 {
+    color: #f7f9fd;
+    margin-bottom: 10px;
+}
+
+.skins-empty-state p {
+    color: rgba(214, 222, 233, 0.62);
+    margin: 0;
+}
+
+.loading-spinner {
+    border-radius: 24px;
+}
+
+.settings,
+.revert {
+    top: 14px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(24, 28, 36, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f5f7fb;
+    backdrop-filter: blur(12px);
+}
+
+.settings {
+    right: 14px;
+}
+
+.revert {
+    right: 58px;
+}
+
+.revert:hover,
+.settings:hover {
+    background: rgba(255, 196, 101, 0.14);
+    border-color: rgba(255, 196, 101, 0.5);
+    color: #ffcf77;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+}
+
+.team-selection-group {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 18px;
+    padding: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.team-btn-equip {
+    height: 36px;
+    border-radius: 14px !important;
+}
+
+.btn-check:checked+.team-btn-equip.btn-t::after,
+.btn-check:checked+.team-btn-equip.btn-ct::after {
+    content: '\2713';
+}
+
+.weapons-menu-container {
+    width: 218px;
+    padding: 14px;
+    border-radius: 24px;
+    background: linear-gradient(180deg, rgba(23, 26, 33, 0.95) 0%, rgba(12, 15, 20, 0.98) 100%);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+}
+
+.sideBtn {
+    border-radius: 14px;
+    padding: 12px 14px;
+}
+
+.sideBtn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(6px);
+}
+
+.sideBtn.active-side {
+    background: linear-gradient(135deg, #fff6e8 0%, #ffffff 100%);
+    color: #11151b !important;
+    box-shadow: 0 12px 22px rgba(255, 214, 153, 0.16);
+}
+
+.btn-back-sidebar {
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+@media (max-width: 991px) {
+    .skins-grid-full {
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 16px;
+    }
+
+    .skins-toolbar,
+    .accessory-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .skins-toolbar-search {
+        width: 100%;
+    }
+}
+
+@media (max-width: 767px) {
+    .skins-grid-full {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .weapon-card {
+        border-radius: 18px;
+    }
+
+    .weapon-card::before,
+    .loading-spinner {
+        border-radius: 18px;
+    }
+
+    .weapon-card-image,
+    .skin-picker-image {
+        height: 158px;
+        padding: 18px 12px 12px;
+    }
+
+    .weapon-card-info {
+        padding: 14px 14px 16px;
+        gap: 8px;
+    }
+
+    .weapon-skin-title {
+        font-size: 0.92rem;
+    }
+
+    .weapon-paint-title,
+    .weapon-card-subtitle,
+    .weapon-card-tag,
+    .weapon-card-hint {
+        font-size: 0.72rem;
+    }
+}
+
+.skins-toolbar,
+.accessory-toolbar {
+    background: rgba(20, 24, 31, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    padding: 14px;
+}
+
+.skins-toolbar .form-control,
+.accessory-toolbar .form-select {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: var(--text-primary);
+}
+
+.skins-toolbar .form-control:focus,
+.accessory-toolbar .form-select:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 0.25rem rgba(10, 132, 255, 0.2);
+}
+
+/* ===== SKIN SELECTION ANIMATIONS ===== */
+
+/* Active card indicator */
+.active-card {
+    position: relative;
+    border-color: rgba(255, 255, 255, 0.78) !important;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.34), 0 18px 42px rgba(0, 0, 0, 0.34) !important;
+    transform: translateY(-2px);
+}
+
+.active-card::before {
+    content: "";
+    display: none;
+}
+
+.skin-picker-card.active-card::after,
+.modal-sidebar-workspace .skin-picker-card.active-card::after {
+    content: "Выбрано";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 4;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    color: #101216;
+    font-size: 0.7rem;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+/* Loading animation */
+.loading-spinner {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 15;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    border-radius: var(--radius-lg);
+}
+
+.loading-spinner.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loading-spinner i {
+    font-size: 1.8rem;
+    color: var(--accent-primary);
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Apply animation - when skin is being applied */
+.applying-skin {
+    pointer-events: none;
+}
+
+.applying-skin .weapon-img {
+    animation: skinApply 0.6s ease-in-out;
+}
+
+@keyframes skinApply {
+    0% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    50% {
+        transform: scale(0.95);
+        filter: brightness(1.5);
+    }
+
+    100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+}
+
+/* Success flash animation when skin is applied */
+.skin-applied-success {
+    animation: successFlash 0.8s ease-out;
+}
+
+@keyframes successFlash {
+    0% {
+        box-shadow: 0 0 0 0 var(--accent-primary);
+    }
+
+    50% {
+        box-shadow: 0 0 30px 10px var(--accent-glow);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 transparent;
+    }
+}
+
+/* Selected skin card pulse */
+.selected-pulse {
+    animation: selectedPulse 2s ease-in-out infinite;
+}
+
+@keyframes selectedPulse {
+
+    0%,
+    100% {
+        border-color: var(--accent-primary);
+    }
+
+    50% {
+        border-color: var(--accent-secondary);
+    }
+}
+
+/* Toast notification for skin applied */
+.skin-toast {
+    position: fixed;
+    bottom: 96px;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 320px;
+    max-width: min(520px, calc(100vw - 32px));
+    background: linear-gradient(135deg, rgba(14, 20, 27, 0.86), rgba(24, 32, 42, 0.72));
+    backdrop-filter: blur(18px) saturate(1.15);
+    -webkit-backdrop-filter: blur(18px) saturate(1.15);
+    border: 1px solid rgba(87, 239, 161, 0.35);
+    border-radius: 20px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.34);
+    z-index: 10000;
+    animation: toastSlideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.skin-toast.success {
+    border-color: rgba(87, 239, 161, 0.35);
+}
+
+.skin-toast.success .skin-toast-orb {
+    box-shadow: 0 0 0 8px rgba(87, 239, 161, 0.08), 0 0 24px rgba(87, 239, 161, 0.35);
+}
+
+@keyframes toastSlideIn {
+    from {
+        transform: translateX(-50%) translateY(100px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+.skin-toast-orb {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #8af7bf 0%, #32d67a 100%);
+    box-shadow: 0 0 0 8px rgba(87, 239, 161, 0.08);
+}
+
+.skin-toast-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.skin-toast-label {
+    color: rgba(197, 255, 221, 0.92);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.skin-toast-text {
+    color: #f7fbff;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.3;
+}
+
+/* Back Button Sidebar */
+.btn-back-sidebar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 14px;
+    background: rgba(120, 120, 128, 0.08);
+    border: 0.5px solid var(--border-main);
+    border-radius: 12px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: var(--transition-bounce);
+}
+
+.btn-back-sidebar:hover {
+    background: var(--bg-surface-hover);
+    color: var(--text-primary);
+    transform: translateX(-4px);
+    border-color: var(--text-primary);
+}
+
+.skins-sidebar-col .weapons-menu-container {
+    width: 232px !important;
+    padding: 16px !important;
+    border-radius: 24px !important;
+    background:
+        radial-gradient(circle at top left, rgba(255, 196, 101, 0.12), transparent 32%),
+        linear-gradient(180deg, rgba(24, 28, 35, 0.96) 0%, rgba(13, 16, 22, 0.98) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28) !important;
+}
+
+.skins-sidebar-col .weapons-menu-title {
+    margin: 14px 0 8px 6px !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+    font-size: 0.72rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.18em !important;
+}
+
+.skins-sidebar-col .sideBtn,
+.skins-sidebar-col .btn-back-sidebar {
+    min-height: 50px;
+    border-radius: 16px !important;
+}
+
+.skins-sidebar-col .sideBtn {
+    margin-bottom: 6px;
+    padding: 12px 14px !important;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid transparent;
+}
+
+.skins-sidebar-col .sideBtn:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(255, 255, 255, 0.08);
+    transform: translateX(0) !important;
+}
+
+.skins-sidebar-col .sideBtn.active-side {
+    background: linear-gradient(180deg, rgba(42, 45, 54, 0.98), rgba(20, 23, 30, 0.98)) !important;
+    color: #f4f7fb !important;
+    border-color: rgba(103, 182, 255, 0.34) !important;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(103, 182, 255, 0.14) inset !important;
+}
+
+.skins-sidebar-col .sideBtnImg,
+.skins-sidebar-col .sideBtnI {
+    width: 18px;
+    height: 18px;
+    opacity: 0.92;
+}
+
+.skins-sidebar-col .menu-divider {
+    margin: 12px 4px !important;
+    height: 1px !important;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent) !important;
+}
+
+/* Modal Neutralization & Light Mode Fixes */
+.modal-content {
+    background: var(--bg-surface) !important;
+    border: 0.5px solid var(--border-main) !important;
+}
+
+.btn-close-custom {
+    background: rgba(120, 120, 128, 0.1);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-base);
+}
+
+.btn-close-custom:hover {
+    background: rgba(120, 120, 128, 0.2);
+    transform: rotate(90deg);
+}
+
+/* Float Inputs & Slider Neutralization */
+#floatSlider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: rgba(120, 120, 128, 0.2);
+    border-radius: 10px;
+    outline: none;
+}
+
+#floatSlider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--text-primary);
+    border: 2px solid var(--bg-deep);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.modal-body .form-control {
+    background: rgba(120, 120, 128, 0.08) !important;
+    border: 0.5px solid var(--border-main) !important;
+    color: var(--text-primary) !important;
+    font-weight: 600;
+}
+
+/* Pattern Buttons Neutralization */
+.modal-body .btn-outline-light {
+    border-color: var(--border-main) !important;
+    color: var(--text-secondary) !important;
+    background: rgba(120, 120, 128, 0.05) !important;
+}
+
+.modal-body .btn-outline-light:hover {
+    background: var(--text-primary) !important;
+    color: var(--bg-deep) !important;
+    border-color: var(--text-primary) !important;
+}
+
+#modalButton {
+    background: var(--text-primary) !important;
+    color: var(--bg-deep) !important;
+    border: none !important;
+    font-weight: 800 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2) !important;
+}
+
+#modalButton:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3) !important;
+}
+
+#floatText {
+    background: rgba(120, 120, 128, 0.15) !important;
+    color: var(--text-primary) !important;
+    padding: 6px 12px !important;
+}
+
+/* Contrast reset for images */
+.contrast-reset {
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.15));
+}
+
+/* Final overrides */
+.skins-grid-full {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 22px;
+    align-items: start;
+}
+
+.grid-span-all {
+    grid-column: 1 / -1;
+}
+
+.weapon-card-wrapper {
+    width: 100%;
+    min-width: 0;
+}
+
+.weapon-card {
+    background: radial-gradient(circle at top left, rgba(255, 167, 38, 0.14), transparent 34%), linear-gradient(180deg, rgba(23, 26, 33, 0.98) 0%, rgba(11, 14, 19, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.34);
+}
+
+.weapon-card::before {
+    inset: 0;
+    border-radius: 24px;
+}
+
+.weapon-card::after {
+    top: auto;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 4px;
+    border-radius: 0;
+    box-shadow: none;
+    border: 0;
+}
+
+.weapon-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+.weapon-card-image {
+    height: 210px;
+    padding: 26px 22px 16px;
+    background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.08), transparent 28%), radial-gradient(circle at bottom left, rgba(100, 160, 255, 0.08), transparent 34%), linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0));
+}
+
+.weapon-card-image::after {
+    content: "";
+    position: absolute;
+    inset: auto 18px 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+}
+
+.weapon-img {
+    max-width: 100%;
+    max-height: 100%;
+    filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.38));
+}
+
+.weapon-card-info {
+    padding: 18px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: none;
+}
+
+.weapon-card-info.text-center {
+    text-align: left !important;
+}
+
+.weapon-skin-title {
+    font-size: 1.08rem;
+    line-height: 1.2;
+    color: #f5f7fb;
+    letter-spacing: -0.03em;
+}
+
+.weapon-paint-title,
+.weapon-card-subtitle,
+.weapon-card-hint {
+    color: rgba(214, 222, 233, 0.68);
+}
+
+.weapon-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.weapon-card-tag {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #f4f7fb;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.weapon-card-tag:empty {
+    display: none;
+}
+
+.skin-picker-image {
+    height: 230px;
+}
+
+.skins-toolbar,
+.accessory-toolbar {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 20px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(31, 36, 46, 0.96), rgba(17, 20, 27, 0.98));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
+}
+
+.skins-toolbar-copy {
+    min-width: 0;
+}
+
+.skins-toolbar-title {
+    color: #f7f9fd;
+    font-size: clamp(1.35rem, 2vw, 1.9rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    text-transform: capitalize;
+}
+
+.skins-toolbar-search {
+    width: min(340px, 100%);
+}
+
+.skins-toolbar .form-control,
+.accessory-toolbar .form-select {
+    min-height: 50px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f7f9fd;
+}
+
+.skins-empty-state {
+    border: 1px dashed rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 48px 20px;
+    text-align: center;
+}
+
+.settings,
+.revert {
+    top: 14px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(24, 28, 36, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f5f7fb;
+}
+
+.settings {
+    right: 14px;
+}
+
+.revert {
+    right: 58px;
+}
+
+.team-selection-group {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 18px;
+    padding: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.team-btn-equip {
+    height: 36px;
+    border-radius: 14px !important;
+}
+
+.btn-check:checked+.team-btn-equip.btn-t::after,
+.btn-check:checked+.team-btn-equip.btn-ct::after {
+    content: '\2713';
+}
+
+@media (max-width: 991px) {
+
+    .skins-toolbar,
+    .accessory-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .skins-toolbar-search {
+        width: 100%;
+    }
+}
+
+@media (max-width: 767px) {
+    .skins-grid-full {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .weapon-card,
+    .weapon-card::before,
+    .loading-spinner {
+        border-radius: 18px;
+    }
+
+    .weapon-card-image,
+    .skin-picker-image {
+        height: 158px;
+        padding: 18px 12px 12px;
+    }
+
+    .weapon-card-info {
+        padding: 14px 14px 16px;
+        gap: 8px;
+    }
+
+    .weapon-skin-title {
+        font-size: 0.92rem;
+    }
+}
+
+/* Final UI refresh */
+.content-wrapper {
+    max-width: 1460px;
+}
+
+.weapons-menu-container {
+    width: 240px;
+    padding: 16px;
+    border-radius: 28px;
+    background:
+        linear-gradient(180deg, rgba(17, 20, 28, 0.98) 0%, rgba(9, 11, 16, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.32);
+}
+
+.weapons-menu-title {
+    margin: 16px 0 10px 10px;
+    color: rgba(244, 198, 120, 0.72);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+}
+
+.menu-divider {
+    margin: 14px 10px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+}
+
+.sideBtn {
+    gap: 14px;
+    padding: 13px 16px;
+    border-radius: 16px;
+    font-size: 1rem;
+    color: rgba(240, 244, 250, 0.88);
+}
+
+.sideBtn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(8px);
+}
+
+.sideBtn.active-side {
+    background: linear-gradient(135deg, #f6efe5 0%, #ffffff 100%);
+    color: #12151d !important;
+    box-shadow: 0 14px 26px rgba(255, 225, 182, 0.16);
+}
+
+.sideBtn.active-side .sideBtnImg,
+.sideBtn.active-side .sideBtnI {
+    filter: brightness(0);
+    color: #12151d;
+}
+
+.btn-back-sidebar {
+    padding: 12px 16px;
+    border-radius: 16px;
+    color: rgba(240, 244, 250, 0.72);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.skins-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at top left, rgba(255, 178, 70, 0.12), transparent 30%),
+        linear-gradient(135deg, rgba(24, 28, 37, 0.96) 0%, rgba(14, 17, 24, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.skins-toolbar-eyebrow {
+    color: rgba(255, 195, 104, 0.92);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+}
+
+.skins-toolbar-title {
+    font-size: clamp(1.2rem, 1.8vw, 1.75rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin: 0;
+}
+
+.skins-toolbar-subtitle {
+    display: block;
+    margin-top: 4px;
+    color: rgba(215, 223, 234, 0.68);
+    font-size: 0.88rem;
+}
+
+.skins-toolbar .form-control {
+    min-height: 50px;
+    border-radius: 16px;
+    padding: 0 16px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.weapon-card {
+    border-radius: 26px;
+}
+
+.weapon-card::before,
+.loading-spinner {
+    border-radius: 26px;
+}
+
+.skin-picker-card {
+    min-height: 100%;
+}
+
+.skin-picker-image {
+    height: 250px;
+}
+
+.weapon-card-subtitle {
+    font-size: 0.76rem;
+    letter-spacing: 0.14em;
+}
+
+.weapon-skin-title {
+    font-size: 1.04rem;
+}
+
+.weapon-card-hint {
+    font-size: 0.8rem;
+}
+
+.modal-dialog {
+    max-width: 760px;
+}
+
+.modal-skin-preview {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 20px;
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.modal-custom-tabs {
+    display: inline-flex;
+    gap: 6px;
+    padding: 5px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+}
+
+.modal-custom-tab {
+    border: 0;
+    border-radius: 12px;
+    padding: 8px 14px;
+    background: transparent;
+    color: rgba(240, 244, 250, 0.7);
+    font-weight: 700;
+    font-size: 0.92rem;
+}
+
+.modal-custom-tab.active {
+    background: linear-gradient(135deg, #f5efe3 0%, #ffffff 100%);
+    color: #10141b;
+}
+
+.modal-attachments-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.modal-attachments-eyebrow {
+    color: rgba(255, 195, 104, 0.8);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.modal-attachments-title {
+    color: #f7f9fd;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.modal-attachment-section {
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.025);
+    padding: 14px;
+}
+
+.modal-attachment-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.modal-attachment-search {
+    max-width: 220px;
+    min-height: 40px !important;
+    border-radius: 14px !important;
+}
+
+.modal-attachment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    /* Карточки плотнее */
+    gap: 16px;
+}
+
+.modal-attachment-card {
+    width: 100%;
+    padding: 0;
+    text-align: left;
+}
+
+.modal-attachment-card .weapon-card-info {
+    padding: 12px 14px 14px;
+}
+
+.modal-attachment-card .weapon-skin-title {
+    font-size: 0.88rem;
+}
+
+.modal-attachment-image {
+    height: 102px;
+    padding: 12px;
+}
+
+.modal-sticker-slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.modal-slot-btn {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.03);
+    color: rgba(240, 244, 250, 0.72);
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+
+.modal-slot-btn.active {
+    background: rgba(255, 255, 255, 0.92);
+    color: #101216;
+    border-color: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+}
+
+.modal-slot-btn-clear {
+    color: #ffb3b3;
+    border-color: rgba(255, 122, 122, 0.28);
+}
+
+.modal-empty-state {
+    border: 1px dashed rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    padding: 20px 16px;
+    color: rgba(215, 223, 234, 0.72);
+    text-align: center;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+@media (max-width: 991px) {
+    .skins-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .weapons-menu-container {
+        width: 100%;
+        position: static;
+    }
+
+    .modal-dialog {
+        max-width: calc(100vw - 24px);
+    }
+}
+
+@media (max-width: 767px) {
+    .sideBtn {
+        padding: 12px 14px;
+        font-size: 0.94rem;
+    }
+
+    .skins-toolbar {
+        padding: 14px;
+        border-radius: 22px;
+    }
+
+    .skins-toolbar-title {
+        font-size: 1.2rem;
+        line-height: 1.1;
+    }
+
+    .modal-attachment-section-head {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .modal-attachment-search {
+        max-width: none;
+    }
+
+    .modal-attachment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Hard overrides for late duplicate rules */
+.active-card::before {
+    content: none !important;
+    display: none !important;
+}
+
+.skins-toolbar .form-control:focus {
+    box-shadow: 0 0 0 0.2rem rgba(83, 154, 255, 0.14) !important;
+}
+
+.skins-toolbar-search {
+    align-self: center;
+}
+
+/* Compact sidebar + new modal layout */
+.weapons-menu-container {
+    width: 220px !important;
+    padding: 18px 16px !important;
+    border-radius: 28px !important;
+}
+
+.weapons-menu-title {
+    font-size: 0.74rem !important;
+    letter-spacing: 0.18em !important;
+    margin-bottom: 10px !important;
+}
+
+.sideBtn {
+    min-height: 48px !important;
+    padding: 10px 12px !important;
+    border-radius: 16px !important;
+    font-size: 0.96rem !important;
+    gap: 10px !important;
+}
+
+.sideBtnImg,
+.sideBtnI {
+    width: 18px !important;
+    min-width: 18px !important;
+    font-size: 0.95rem !important;
+}
+
+.btn-back-sidebar {
+    min-height: 46px !important;
+    border-radius: 16px !important;
+    padding: 0 14px !important;
+}
+
+.menu-divider {
+    margin: 14px 0 !important;
+}
+
+.skins-toolbar {
+    grid-template-columns: minmax(0, 1fr) 300px !important;
+    gap: 16px !important;
+    padding: 14px 18px !important;
+    border-radius: 24px !important;
+    align-items: center !important;
+}
+
+.skins-toolbar-copy {
+    min-width: 0;
+}
+
+.skins-toolbar-title {
+    margin-bottom: 4px !important;
+    font-size: 1.05rem !important;
+    line-height: 1.1 !important;
+}
+
+.skins-toolbar-subtitle {
+    font-size: 0.84rem !important;
+    color: rgba(216, 223, 235, 0.7) !important;
+}
+
+.skins-toolbar-search .form-control {
+    min-height: 52px !important;
+    border-radius: 18px !important;
+    font-size: 0.98rem !important;
+}
+
+#accessoryModal .modal-dialog {
+    max-width: 95vw !important;
+    /* Делаем модалку почти на весь экран */
+}
+
+.modal-loadout-layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    /* Сайдбар уже, контент шире */
+    gap: 24px;
+    align-items: start;
+}
+
+.modal-attachment-sidebar {
+    position: sticky;
+    top: 0;
+    border-radius: 22px;
+    padding: 16px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.modal-sidebar-copy {
+    margin-bottom: 16px;
+}
+
+.modal-sidebar-note {
+    margin: 8px 0 0;
+    color: rgba(219, 226, 237, 0.72);
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+
+.modal-sidebar-actions {
+    display: grid;
+    gap: 10px;
+}
+
+.modal-sidebar-category {
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.03);
+    color: rgba(240, 244, 250, 0.78);
+    text-align: left;
+    font-weight: 700;
+    transition: 0.18s ease;
+}
+
+.modal-sidebar-category:hover {
+    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, 0.14);
+    color: #fff;
+}
+
+.modal-sidebar-category.active {
+    background: linear-gradient(180deg, rgba(42, 45, 54, 0.98), rgba(20, 23, 30, 0.98));
+    color: #f4f7fb;
+    border-color: rgba(103, 182, 255, 0.34);
+}
+
+.modal-main-panel {
+    min-width: 0;
+}
+
+.modal-skin-preview {
+    padding: 1rem !important;
+    margin-bottom: 0.85rem !important;
+}
+
+.modal-skin-preview img {
+    max-width: 100%;
+}
+
+.modal-weapon-caption {
+    margin-top: 8px;
+    color: rgba(219, 226, 237, 0.62);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.modal-finish-card {
+    border-radius: 22px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.modal-float-presets .btn {
+    min-height: 42px;
+}
+
+#modalAttachmentWorkspace {
+    min-height: 160px;
+}
+
+.modal-attachment-section {
+    padding: 14px !important;
+}
+
+.modal-attachment-section-head {
+    align-items: center !important;
+}
+
+.modal-attachment-search {
+    min-height: 44px !important;
+    border-radius: 14px !important;
+}
+
+.modal-attachment-card .weapon-card-image {
+    height: 92px !important;
+}
+
+@media (max-width: 991px) {
+    .weapons-menu-container {
+        width: 100% !important;
+    }
+
+    .skins-toolbar {
+        grid-template-columns: 1fr !important;
+    }
+
+    .modal-dialog {
+        max-width: calc(100vw - 24px) !important;
+    }
+
+    .modal-loadout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-attachment-sidebar {
+        position: static;
+    }
+}
+
+/* Sidebar picker + card action cleanup */
+.modal-attachment-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 100%;
+}
+
+.modal-sidebar-workspace {
+    flex: 1;
+    min-height: 280px;
+    max-height: 560px;
+    overflow: auto;
+    padding-right: 4px;
+}
+
+.modal-sidebar-workspace::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-sidebar-workspace::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+}
+
+.modal-sidebar-workspace .modal-attachment-section {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-section-head {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 10px !important;
+    margin-bottom: 12px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-search {
+    max-width: none !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-card {
+    border-radius: 18px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-card .weapon-card-image {
+    height: 86px !important;
+    padding: 10px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-card .weapon-card-info {
+    padding: 10px 12px 12px !important;
+    gap: 6px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-card .weapon-skin-title {
+    font-size: 0.86rem !important;
+}
+
+.modal-sidebar-workspace .modal-sticker-slots {
+    gap: 6px !important;
+}
+
+.modal-sidebar-workspace .modal-slot-btn {
+    flex: 1 1 calc(50% - 6px);
+    justify-content: center;
+    text-align: center;
+}
+
+.weapon-card-actions {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 12;
+}
+
+.weapon-card-actions .settings,
+.weapon-card-actions .revert {
+    position: static !important;
+    inset: auto !important;
+    margin: 0 !important;
+    width: 38px !important;
+    height: 38px !important;
+}
+
+.weapon-card-actions .revert {
+    background: rgba(31, 37, 48, 0.88) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.weapon-card-actions .settings {
+    background: rgba(20, 24, 32, 0.92) !important;
+}
+
+@media (max-width: 991px) {
+    .modal-sidebar-workspace {
+        max-height: none;
+        overflow: visible;
+        padding-right: 0;
+    }
+
+    .modal-sidebar-workspace .modal-attachment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* Final modal layout refresh */
+#patternFloat .modal-dialog {
+    width: min(1280px, calc(100vw - 36px)) !important;
+    max-width: min(1280px, calc(100vw - 36px)) !important;
+}
+
+#patternFloat .modal-content {
+    border-radius: 34px !important;
+}
+
+#patternFloat .modal-body {
+    padding-top: 10px !important;
+    padding-bottom: 12px !important;
+}
+
+.modal-loadout-layout {
+    grid-template-columns: 340px minmax(0, 1fr) !important;
+    gap: 22px !important;
+    align-items: stretch !important;
+}
+
+.modal-attachment-sidebar {
+    border-radius: 28px !important;
+    padding: 18px !important;
+    background:
+        radial-gradient(circle at top left, rgba(255, 193, 90, 0.12), transparent 34%),
+        linear-gradient(180deg, rgba(26, 28, 35, 0.96), rgba(16, 18, 24, 0.96)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32) !important;
+}
+
+.modal-sidebar-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.modal-sidebar-category {
+    min-height: 52px !important;
+}
+
+.modal-main-panel {
+    border-radius: 30px !important;
+    padding: 18px !important;
+    background:
+        radial-gradient(circle at top right, rgba(255, 180, 84, 0.1), transparent 30%),
+        linear-gradient(180deg, rgba(24, 26, 34, 0.98), rgba(17, 19, 25, 0.98)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3) !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.08fr) 350px !important;
+    grid-template-areas:
+        "preview controls"
+        "summary controls" !important;
+    gap: 18px 20px !important;
+    align-items: start !important;
+}
+
+.modal-main-panel > .modal-skin-preview {
+    grid-area: preview;
+    min-height: 250px !important;
+    margin-bottom: 0 !important;
+    padding: 0.9rem !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-main-panel > .text-center.mb-4 {
+    grid-area: summary;
+    margin-bottom: 0 !important;
+}
+
+.modal-main-panel > .modal-finish-card {
+    grid-area: controls;
+    align-self: stretch;
+}
+
+.modal-finish-card {
+    padding: 15px !important;
+}
+
+.modal-float-presets .btn {
+    min-height: 40px !important;
+}
+
+.modal-sidebar-workspace {
+    min-height: 320px !important;
+    max-height: 430px !important;
+    overflow: auto !important;
+    padding: 4px 4px 2px 0 !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-section {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-section-head {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    margin-bottom: 12px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-search {
+    max-width: none !important;
+    min-height: 42px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-card {
+    min-height: 100%;
+    border-radius: 18px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-card .weapon-card-image {
+    height: 92px !important;
+    padding: 10px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-card .weapon-card-info {
+    padding: 10px 10px 12px !important;
+    gap: 4px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-card .weapon-card-subtitle {
+    font-size: 0.67rem !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-card .weapon-skin-title {
+    font-size: 0.78rem !important;
+    line-height: 1.2 !important;
+}
+
+.modal-sidebar-workspace .modal-sticker-slots {
+    gap: 6px !important;
+    margin-bottom: 10px !important;
+}
+
+.modal-sidebar-workspace .modal-slot-btn {
+    flex: 1 1 calc(33.333% - 6px) !important;
+    min-height: 38px !important;
+    font-size: 0.74rem !important;
+    text-align: center !important;
+    justify-content: center !important;
+}
+
+@media (max-width: 1200px) {
+    .modal-loadout-layout {
+        grid-template-columns: 300px minmax(0, 1fr) !important;
+    }
+
+    .modal-main-panel {
+        grid-template-columns: 1fr !important;
+        grid-template-areas:
+            "preview"
+            "summary"
+            "controls" !important;
+    }
+}
+
+@media (max-width: 991px) {
+    #patternFloat .modal-dialog {
+        width: calc(100vw - 20px) !important;
+        max-width: calc(100vw - 20px) !important;
+    }
+
+    .modal-loadout-layout {
+        grid-template-columns: 1fr !important;
+    }
+
+    .modal-main-panel {
+        grid-template-columns: 1fr !important;
+        grid-template-areas:
+            "preview"
+            "summary"
+            "controls" !important;
+    }
+
+    .modal-sidebar-workspace {
+        max-height: none !important;
+        overflow: visible !important;
+        padding-right: 0 !important;
+    }
+
+    .modal-sidebar-workspace .modal-attachment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* Final modal arrangement: large preview, controls below */
+.modal-main-panel {
+    grid-template-columns: 1fr !important;
+    grid-template-areas:
+        "preview"
+        "summary"
+        "controls" !important;
+    gap: 14px !important;
+}
+
+.modal-main-panel > .modal-skin-preview {
+    min-height: 340px !important;
+    padding: 1.1rem !important;
+}
+
+.modal-main-panel > .modal-skin-preview #modalImg {
+    width: 74% !important;
+    max-height: 300px !important;
+}
+
+.modal-main-panel > .text-center.mb-4 {
+    padding-bottom: 2px;
+}
+
+.modal-main-panel > .modal-finish-card {
+    width: 100%;
+}
+
+.modal-finish-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
+    align-items: start;
+}
+
+.modal-finish-card .form-outline:first-child {
+    grid-column: 1 / -1;
+    margin-bottom: 0 !important;
+}
+
+.modal-finish-card .modal-float-presets {
+    grid-column: 1 / -1;
+    margin-bottom: 0 !important;
+}
+
+.modal-finish-card .form-outline.mb-0 {
+    grid-column: 1 / -1;
+}
+
+.modal-sidebar-workspace .modal-attachment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+@media (max-width: 991px) {
+    .modal-main-panel > .modal-skin-preview {
+        min-height: 250px !important;
+    }
+
+    .modal-main-panel > .modal-skin-preview #modalImg {
+        width: 82% !important;
+    }
+
+    .modal-finish-card {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Desktop sidebar fill to avoid empty black gap under the menu */
+@media (min-width: 992px) {
+    .weapons-menu-container {
+        min-height: calc(100vh - 146px) !important;
+        display: block !important;
+    }
+}
+
+/* Final compact modal tuning */
+.modal-loadout-layout {
+    grid-template-columns: 380px minmax(0, 1fr) !important;
+    gap: 18px !important;
+}
+
+.modal-attachment-sidebar {
+    padding: 16px !important;
+}
+
+.modal-sidebar-copy {
+    margin-bottom: 10px !important;
+}
+
+.modal-sidebar-note {
+    font-size: 0.82rem !important;
+    margin-top: 6px !important;
+}
+
+.modal-sidebar-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-bottom: 10px !important;
+}
+
+.modal-sidebar-category {
+    min-height: 46px !important;
+    padding: 10px 12px !important;
+    font-size: 0.98rem !important;
+}
+
+.modal-sidebar-workspace {
+    min-height: 460px !important;
+    max-height: 600px !important;
+    padding-top: 2px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-section-head {
+    gap: 8px !important;
+    margin-bottom: 10px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-search {
+    min-height: 40px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-card .weapon-card-image {
+    height: 108px !important;
+    padding: 12px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-card .weapon-card-subtitle {
+    font-size: 0.7rem !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-card .weapon-skin-title {
+    font-size: 0.88rem !important;
+}
+
+.modal-sidebar-workspace .modal-slot-btn {
+    min-height: 34px !important;
+    font-size: 0.72rem !important;
+}
+
+.modal-main-panel {
+    padding: 12px !important;
+    gap: 10px !important;
+}
+
+.modal-main-panel > .modal-skin-preview {
+    min-height: 320px !important;
+    padding: 0.8rem !important;
+}
+
+.modal-main-panel > .modal-skin-preview #modalImg {
+    width: 82% !important;
+    max-height: 310px !important;
+}
+
+.modal-main-panel > .text-center.mb-4 {
+    margin-bottom: 2px !important;
+}
+
+.modal-team-switch {
+    display: inline-grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    width: min(300px, 100%);
+    margin: 0 auto 6px;
+    padding: 5px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.modal-team-btn {
+    border: 0;
+    min-height: 34px;
+    border-radius: 14px;
+    background: transparent;
+    color: rgba(238, 243, 250, 0.76);
+    font-weight: 700;
+    font-size: 0.84rem;
+    transition: 0.18s ease;
+}
+
+.modal-team-btn.active {
+    background: linear-gradient(135deg, #f5efe3 0%, #ffffff 100%);
+    color: #10151d;
+}
+
+.modal-finish-card {
+    padding: 12px !important;
+    gap: 10px 12px !important;
+}
+
+.modal-finish-card .form-label,
+.modal-finish-card #floatText,
+.modal-finish-card .btn {
+    font-size: 0.84rem !important;
+}
+
+.modal-finish-card .form-control {
+    min-height: 44px !important;
+    padding: 10px 12px !important;
+}
+
+.modal-float-presets .btn {
+    min-height: 36px !important;
+}
+
+@media (max-width: 1200px) {
+    .modal-loadout-layout {
+        grid-template-columns: 340px minmax(0, 1fr) !important;
+    }
+}
+
+/* Final page polish */
+.main-content {
+    background:
+        radial-gradient(circle at top right, rgba(255, 176, 82, 0.05), transparent 26%),
+        linear-gradient(180deg, rgba(8, 10, 14, 0.94), rgba(11, 13, 18, 0.98)) !important;
+}
+
+.content-wrapper {
+    min-height: calc(100vh - 210px) !important;
+    padding-bottom: 28px !important;
+}
+
+.skins-grid-full {
+    align-content: start !important;
+}
+
+.skins-toolbar {
+    min-height: 74px !important;
+    padding: 12px 16px !important;
+    border-radius: 20px !important;
+    gap: 14px !important;
+}
+
+.skins-toolbar-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 2px !important;
+}
+
+.skins-toolbar-title {
+    margin: 0 !important;
+    font-size: 1.16rem !important;
+    line-height: 1.06 !important;
+    text-transform: none !important;
+    letter-spacing: -0.03em !important;
+}
+
+.skins-toolbar-subtitle {
+    margin: 0 !important;
+    font-size: 0.82rem !important;
+    line-height: 1.2 !important;
+    display: block !important;
+}
+
+.skins-toolbar-search {
+    width: min(300px, 100%) !important;
+    align-self: center !important;
+}
+
+.skins-toolbar .form-control {
+    min-height: 48px !important;
+    border-radius: 16px !important;
+}
+
+/* Final pass: tighter toolbar, balanced modal, and stable page height */
+.main-content {
+    min-height: auto !important;
+}
+
+.skins-page-wrapper {
+    min-height: auto !important;
+    padding-top: 8px !important;
+}
+
+.skins-layout-row {
+    align-items: flex-start !important;
+    min-height: auto !important;
+}
+
+.skins-sidebar-col,
+.skins-content-col {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.skins-content-shell,
+.skins-grid-full {
+    width: 100% !important;
+}
+
+.weapons-menu-container {
+    height: auto !important;
+    min-height: 100% !important;
+}
+
+.skins-toolbar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 292px) !important;
+    align-items: center !important;
+    min-height: 64px !important;
+    padding: 10px 14px !important;
+    gap: 12px !important;
+}
+
+.skins-toolbar-copy {
+    padding-top: 4px !important;
+    overflow: visible !important;
+    gap: 3px !important;
+}
+
+.skins-toolbar-title {
+    font-size: 1.02rem !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+    overflow: visible !important;
+}
+
+.skins-toolbar-subtitle {
+    font-size: 0.78rem !important;
+    line-height: 1.2 !important;
+    opacity: 0.88 !important;
+}
+
+.skins-toolbar-search {
+    width: min(292px, 100%) !important;
+}
+
+.skins-toolbar .form-control {
+    min-height: 44px !important;
+    padding: 0 16px !important;
+}
+
+#patternFloat .modal-dialog {
+    width: min(1060px, calc(100vw - 28px)) !important;
+    max-width: min(1060px, calc(100vw - 28px)) !important;
+    margin: 1rem auto !important;
+}
+
+#patternFloat .modal-content {
+    border-radius: 26px !important;
+    overflow: hidden !important;
+}
+
+#patternFloat .modal-header {
+    padding: 20px 24px 8px !important;
+}
+
+#patternFloat .modal-body {
+    padding: 10px 24px 0 !important;
+}
+
+#patternFloat .modal-footer {
+    padding: 12px 24px 22px !important;
+}
+
+#patternFloat #modalButton {
+    min-height: 56px !important;
+    font-size: 1rem !important;
+    border-radius: 18px !important;
+}
+
+.modal-loadout-layout {
+    grid-template-columns: 370px minmax(0, 1fr) !important;
+    gap: 16px !important;
+    align-items: stretch !important;
+}
+
+.modal-attachment-sidebar {
+    padding: 14px !important;
+}
+
+.modal-sidebar-copy {
+    margin-bottom: 8px !important;
+}
+
+.modal-attachments-eyebrow {
+    font-size: 0.72rem !important;
+    letter-spacing: 0.16em !important;
+}
+
+.modal-attachments-title {
+    font-size: 1rem !important;
+    line-height: 1.2 !important;
+}
+
+.modal-sidebar-note {
+    font-size: 0.8rem !important;
+    line-height: 1.35 !important;
+}
+
+.modal-sidebar-actions {
+    margin-bottom: 8px !important;
+}
+
+.modal-sidebar-category {
+    min-height: 42px !important;
+    font-size: 0.94rem !important;
+    border-radius: 14px !important;
+}
+
+.modal-sidebar-workspace {
+    min-height: 560px !important;
+    max-height: 560px !important;
+    overflow-y: auto !important;
+    padding-right: 4px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-section {
+    gap: 10px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-section-head {
+    margin-bottom: 8px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-search {
+    min-height: 38px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-card {
+    border-radius: 18px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-card .weapon-card-image {
+    height: 124px !important;
+    padding: 12px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-card .weapon-card-info {
+    padding: 10px 10px 12px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-card .weapon-card-subtitle {
+    font-size: 0.69rem !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-card .weapon-skin-title {
+    font-size: 0.92rem !important;
+    line-height: 1.18 !important;
+}
+
+.modal-sidebar-workspace .modal-slot-btn {
+    min-height: 36px !important;
+    font-size: 0.75rem !important;
+}
+
+.modal-main-panel {
+    padding: 14px !important;
+    gap: 12px !important;
+}
+
+.modal-main-panel > .modal-skin-preview {
+    min-height: 214px !important;
+    max-height: 214px !important;
+    padding: 0.5rem 0.75rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.modal-main-panel > .modal-skin-preview #modalImg {
+    width: auto !important;
+    max-width: 74% !important;
+    max-height: 190px !important;
+    object-fit: contain !important;
+}
+
+.modal-main-panel > .text-center.mb-4 {
+    margin-bottom: 0 !important;
+}
+
+#modalWeapon {
+    font-size: 1.12rem !important;
+    line-height: 1.15 !important;
+}
+
+#modalPaint {
+    font-size: 0.95rem !important;
+}
+
+.modal-weapon-caption {
+    margin-top: 6px !important;
+}
+
+.modal-team-switch {
+    width: min(264px, 100%) !important;
+    margin: 0 auto 2px !important;
+}
+
+.modal-team-btn {
+    min-height: 32px !important;
+    font-size: 0.8rem !important;
+}
+
+.modal-finish-card {
+    padding: 10px !important;
+    gap: 8px 10px !important;
+}
+
+.modal-finish-card .form-outline.mb-4 {
+    margin-bottom: 0.7rem !important;
+}
+
+.modal-finish-card .btn-group.w-100.mb-4.modal-float-presets {
+    margin-bottom: 0.75rem !important;
+}
+
+.modal-finish-card .form-label,
+.modal-finish-card #floatText,
+.modal-finish-card .btn {
+    font-size: 0.8rem !important;
+}
+
+.modal-finish-card .form-control {
+    min-height: 40px !important;
+    padding: 8px 12px !important;
+}
+
+.modal-float-presets {
+    gap: 6px !important;
+}
+
+.modal-float-presets .btn {
+    min-height: 32px !important;
+    padding: 0.4rem 0.35rem !important;
+}
+
+@media (max-width: 1200px) {
+    .skins-toolbar {
+        grid-template-columns: minmax(0, 1fr) minmax(220px, 260px) !important;
+    }
+
+    .modal-loadout-layout {
+        grid-template-columns: 340px minmax(0, 1fr) !important;
+    }
+
+    .modal-sidebar-workspace {
+        min-height: 520px !important;
+        max-height: 520px !important;
+    }
+}
+
+@media (max-width: 991px) {
+    .skins-page-wrapper {
+        min-height: auto !important;
+    }
+
+    .skins-toolbar {
+        grid-template-columns: 1fr !important;
+    }
+
+    .skins-toolbar-search {
+        width: 100% !important;
+    }
+
+    #patternFloat .modal-dialog {
+        width: calc(100vw - 16px) !important;
+        max-width: calc(100vw - 16px) !important;
+        margin: 0.5rem auto !important;
+    }
+
+    .modal-loadout-layout {
+        grid-template-columns: 1fr !important;
+    }
+
+    .modal-sidebar-workspace {
+        min-height: 360px !important;
+        max-height: 360px !important;
+    }
+
+    .modal-main-panel > .modal-skin-preview {
+        min-height: 200px !important;
+        max-height: none !important;
+    }
+}
+
+/* Final responsive layout separation */
+.skins-page-shell {
+    max-width: none !important;
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+}
+
+.skins-mobile-tools {
+    display: none;
+}
+
+.skins-mobile-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 12px 0 0;
+}
+
+.skins-mobile-shortcuts .category-tab {
+    justify-content: center;
+    margin: 0 !important;
+}
+
+.skins-desktop-only {
+    display: block;
+}
+
+.skins-mobile-only {
+    display: none;
+}
+
+@media (max-width: 1199px) {
+    .skins-page-shell {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .skins-mobile-tools {
+        display: block !important;
+    }
+
+    .skins-desktop-only {
+        display: none !important;
+    }
+
+    .skins-mobile-only {
+        display: block;
+    }
+
+    .skins-page-wrapper {
+        padding-top: 16px !important;
+    }
+
+    .skins-content-col {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+    }
+
+    .skins-content-shell {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+
+@media (min-width: 1200px) {
+    .skins-mobile-tools,
+    .mobile-bottom-nav,
+    .skins-mobile-shortcuts,
+    .skins-mobile-only {
+        display: none !important;
+    }
+
+    .skins-desktop-only {
+        display: block !important;
+    }
+}
+
+/* Final control polish */
+input[type="number"] {
+    appearance: textfield !important;
+    -moz-appearance: textfield !important;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+}
+
+.form-control[type="number"],
+.modal-finish-card input[type="number"] {
+    padding-right: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+}
+
+.skins-toolbar {
+    grid-template-columns: minmax(0, 1fr) 320px !important;
+    align-items: center !important;
+    min-height: 78px !important;
+    padding: 14px 18px !important;
+}
+
+.skins-toolbar-copy {
+    min-height: 48px !important;
+    padding-top: 0 !important;
+    justify-content: center !important;
+    align-self: center !important;
+}
+
+.skins-toolbar-title {
+    display: block !important;
+    font-size: 1.08rem !important;
+    line-height: 1.18 !important;
+    margin: 0 !important;
+}
+
+.skins-toolbar-subtitle {
+    margin-top: 2px !important;
+    font-size: 0.8rem !important;
+}
+
+.skins-toolbar-search {
+    align-self: center !important;
+    justify-self: end !important;
+    width: min(320px, 100%) !important;
+}
+
+.skins-toolbar .form-control {
+    min-height: 46px !important;
+}
+
+@media (max-width: 1199px) {
+    .skins-toolbar {
+        grid-template-columns: 1fr !important;
+        min-height: auto !important;
+        gap: 10px !important;
+    }
+
+    .skins-toolbar-search {
+        justify-self: stretch !important;
+        width: 100% !important;
+    }
+}
+
+/* Final toolbar redesign */
+.skins-toolbar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px) !important;
+    align-items: center !important;
+    gap: 14px !important;
+    min-height: 74px !important;
+    padding: 12px 16px !important;
+    border-radius: 26px !important;
+    background:
+        radial-gradient(circle at left center, rgba(255, 180, 84, 0.11), transparent 24%),
+        linear-gradient(135deg, rgba(20, 24, 34, 0.98) 0%, rgba(16, 19, 27, 0.98) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22) !important;
+}
+
+.skins-toolbar-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    min-height: 46px !important;
+    gap: 2px !important;
+    overflow: visible !important;
+}
+
+.skins-toolbar-label {
+    display: none !important;
+}
+
+.skins-toolbar-title {
+    display: block !important;
+    margin: 0 !important;
+    font-size: 1.18rem !important;
+    line-height: 1.1 !important;
+    font-weight: 800 !important;
+    color: #f5f7fb !important;
+    letter-spacing: -0.025em !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+.skins-toolbar-subtitle {
+    display: block !important;
+    margin: 0 !important;
+    color: rgba(214, 223, 235, 0.68) !important;
+    font-size: 0.78rem !important;
+    line-height: 1.2 !important;
+}
+
+.skins-toolbar-search {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+}
+
+.skins-toolbar-search-icon {
+    position: absolute;
+    left: 16px;
+    color: rgba(214, 223, 235, 0.42);
+    font-size: 0.92rem;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.skins-toolbar .form-control {
+    min-height: 50px !important;
+    padding: 0 18px 0 42px !important;
+    border-radius: 18px !important;
+    background: rgba(255, 255, 255, 0.045) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    color: #edf2f8 !important;
+    box-shadow: none !important;
+}
+
+.skins-toolbar .form-control::placeholder {
+    color: rgba(214, 223, 235, 0.46) !important;
+}
+
+.skins-toolbar .form-control:focus {
+    border-color: rgba(68, 150, 255, 0.48) !important;
+    box-shadow: 0 0 0 4px rgba(68, 150, 255, 0.1) !important;
+}
+
+@media (max-width: 1199px) {
+    .skins-toolbar {
+        grid-template-columns: 1fr !important;
+        min-height: auto !important;
+        gap: 12px !important;
+    }
+
+    .skins-toolbar-title {
+        font-size: 1.02rem !important;
+        white-space: normal !important;
+    }
+
+    .skins-toolbar-search {
+        width: 100% !important;
+    }
+}
+
+/* Final header cleanup override */
+.skins-toolbar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 320px) !important;
+    align-items: center !important;
+    gap: 18px !important;
+    min-height: 96px !important;
+    padding: 18px 22px !important;
+    border-radius: 24px !important;
+    background:
+        radial-gradient(circle at left center, rgba(234, 173, 94, 0.12), transparent 28%),
+        linear-gradient(135deg, rgba(18, 22, 31, 0.98) 0%, rgba(14, 18, 27, 0.98) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.24) !important;
+    overflow: visible !important;
+}
+
+.skins-toolbar-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    gap: 8px !important;
+    overflow: visible !important;
+}
+
+.skins-toolbar-heading {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.skins-toolbar-title {
+    margin: 0 !important;
+    font-size: clamp(1.3rem, 1.4vw, 1.65rem) !important;
+    line-height: 1.05 !important;
+    font-weight: 800 !important;
+    color: #f7f9fc !important;
+    letter-spacing: -0.03em !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: initial !important;
+    overflow-wrap: anywhere !important;
+}
+
+.skins-toolbar-subtitle {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 0 !important;
+    color: rgba(221, 228, 239, 0.72) !important;
+    font-size: 0.88rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+}
+
+.skins-toolbar-count {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 34px !important;
+    height: 28px !important;
+    padding: 0 10px !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    font-size: 0.82rem !important;
+}
+
+.skins-toolbar-search {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-self: end !important;
+    width: min(320px, 100%) !important;
+    margin: 0 !important;
+}
+
+.skins-toolbar-search-icon {
+    position: absolute !important;
+    left: 16px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    color: rgba(214, 223, 235, 0.44) !important;
+    font-size: 0.94rem !important;
+    pointer-events: none !important;
+    z-index: 2 !important;
+}
+
+.skins-toolbar .form-control {
+    min-height: 50px !important;
+    padding: 0 18px 0 44px !important;
+    border-radius: 18px !important;
+    background: rgba(255, 255, 255, 0.045) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    color: #eef3fa !important;
+    box-shadow: none !important;
+}
+
+.skins-toolbar .form-control::placeholder {
+    color: rgba(214, 223, 235, 0.46) !important;
+}
+
+@media (max-width: 1199px) {
+    .skins-toolbar {
+        grid-template-columns: 1fr !important;
+        min-height: auto !important;
+        padding: 16px !important;
+        gap: 14px !important;
+    }
+
+    .skins-toolbar-copy {
+        gap: 6px !important;
+    }
+
+    .skins-toolbar-title {
+        font-size: 1.15rem !important;
+    }
+
+    .skins-toolbar-subtitle {
+        white-space: normal !important;
+    }
+
+    .skins-toolbar-search {
+        justify-self: stretch !important;
+        width: 100% !important;
+    }
+}
+
+/* Header spacing hotfix: keep title/search away from card walls */
+.skins-toolbar {
+    padding-left: 44px !important;
+    padding-right: 34px !important;
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 320px) !important;
+}
+
+.skins-toolbar-copy {
+    transform: translateX(8px) !important;
+}
+
+.skins-toolbar-search {
+    justify-self: end !important;
+    margin-right: 16px !important;
+    width: min(304px, 100%) !important;
+}
+
+@media (max-width: 1199px) {
+    .skins-toolbar {
+        padding-left: 22px !important;
+        padding-right: 22px !important;
+    }
+
+    .skins-toolbar-copy {
+        transform: none !important;
+    }
+
+    .skins-toolbar-search {
+        margin-right: 0 !important;
+        width: 100% !important;
+    }
+}
+
+/* Fixed desktop skins sidebar */
+@media (min-width: 1200px) {
+    .skins-sidebar-col {
+        flex: 0 0 250px !important;
+        width: 250px !important;
+        max-width: 250px !important;
+        min-height: 1px !important;
+    }
+
+    .skins-sidebar-col .weapons-menu-container {
+        position: fixed !important;
+        top: 132px !important;
+        left: max(26px, calc((100vw - 1300px) / 2 + 18px)) !important;
+        width: 220px !important;
+        max-height: calc(100vh - 156px) !important;
+        min-height: auto !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain !important;
+        z-index: 70 !important;
+    }
+
+    .skins-sidebar-col .weapons-menu-container::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .skins-sidebar-col .weapons-menu-container::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.16);
+        border-radius: 999px;
+    }
+}
+
+@media (min-width: 1400px) {
+    .skins-sidebar-col .weapons-menu-container {
+        left: max(34px, calc((100vw - 1300px) / 2 + 8px)) !important;
+    }
+}
+
+/* Hard fix for skins list header alignment. Keep this at file end. */
+.skins-grid-full > .skins-toolbar-fixed.grid-span-all {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: grid !important;
+    grid-template-columns: minmax(260px, 1fr) minmax(260px, 320px) !important;
+    column-gap: 28px !important;
+    align-items: center !important;
+    padding: 18px 46px 18px 46px !important;
+    overflow: hidden !important;
+}
+
+.skins-toolbar-fixed .skins-toolbar-copy {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    padding-left: 14px !important;
+    margin-left: 0 !important;
+    transform: none !important;
+    overflow: hidden !important;
+}
+
+.skins-toolbar-fixed .skins-toolbar-heading,
+.skins-toolbar-fixed .skins-toolbar-title,
+.skins-toolbar-fixed .skins-toolbar-subtitle {
+    max-width: 100% !important;
+}
+
+.skins-toolbar-fixed .skins-toolbar-title {
+    display: block !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    line-height: 1.16 !important;
+}
+
+.skins-toolbar-fixed .skins-toolbar-subtitle {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.skins-toolbar-fixed .skins-toolbar-search {
+    box-sizing: border-box !important;
+    justify-self: end !important;
+    width: min(304px, 100%) !important;
+    margin: 0 12px 0 0 !important;
+    transform: none !important;
+}
+
+@media (max-width: 1199px) {
+    .skins-grid-full > .skins-toolbar-fixed.grid-span-all {
+        grid-template-columns: 1fr !important;
+        row-gap: 14px !important;
+        padding: 18px 22px !important;
+    }
+
+    .skins-toolbar-fixed .skins-toolbar-copy {
+        padding-left: 0 !important;
+    }
+
+    .skins-toolbar-fixed .skins-toolbar-title {
+        white-space: normal !important;
+    }
+
+    .skins-toolbar-fixed .skins-toolbar-search {
+        width: 100% !important;
+        margin: 0 !important;
+        justify-self: stretch !important;
+    }
+}
+
+/* Sidebar must stay in layout: sticky instead of overlaying cards */
+@media (min-width: 1200px) {
+    .skins-layout-row {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: flex-start !important;
+        column-gap: 30px !important;
+    }
+
+    .skins-sidebar-col {
+        flex: 0 0 250px !important;
+        width: 250px !important;
+        max-width: 250px !important;
+        padding-right: 0 !important;
+        position: relative !important;
+        z-index: 20 !important;
+    }
+
+    .skins-content-col {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        width: calc(100% - 280px) !important;
+        max-width: calc(100% - 280px) !important;
+        position: relative !important;
+        z-index: 1 !important;
+    }
+
+    .skins-sidebar-col .weapons-menu-container {
+        position: sticky !important;
+        top: 132px !important;
+        left: auto !important;
+        width: 220px !important;
+        max-height: calc(100vh - 156px) !important;
+        min-height: auto !important;
+        overflow-y: auto !important;
+        z-index: 20 !important;
+    }
+
+    .skins-content-shell {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+
+.agent-img {
+    max-height: 96% !important;
+    object-fit: contain !important;
+}
+
+.weapon-card-image .agent-img[src$="awesome_logo.png"] {
+    max-width: 42% !important;
+    opacity: 0.82 !important;
+    filter: grayscale(1) brightness(1.8) drop-shadow(0 12px 26px rgba(0, 0, 0, 0.4)) !important;
+}
+
+/* Team switch colors + fixed sticker slots */
+.modal-team-switch {
+    isolation: isolate !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease !important;
+}
+
+.modal-team-switch.team-all {
+    border-color: rgba(69, 211, 151, 0.36) !important;
+    background:
+        radial-gradient(circle at 18% 50%, rgba(69, 211, 151, 0.18), transparent 42%),
+        rgba(255, 255, 255, 0.035) !important;
+    box-shadow: 0 0 0 1px rgba(69, 211, 151, 0.08), 0 10px 24px rgba(0, 0, 0, 0.18) !important;
+}
+
+.modal-team-switch.team-t {
+    border-color: rgba(255, 199, 76, 0.44) !important;
+    background:
+        radial-gradient(circle at 50% 50%, rgba(255, 199, 76, 0.2), transparent 46%),
+        rgba(255, 255, 255, 0.035) !important;
+    box-shadow: 0 0 0 1px rgba(255, 199, 76, 0.1), 0 10px 26px rgba(255, 177, 44, 0.1) !important;
+}
+
+.modal-team-switch.team-ct {
+    border-color: rgba(55, 151, 255, 0.5) !important;
+    background:
+        radial-gradient(circle at 82% 50%, rgba(55, 151, 255, 0.22), transparent 46%),
+        rgba(255, 255, 255, 0.035) !important;
+    box-shadow: 0 0 0 1px rgba(55, 151, 255, 0.12), 0 10px 26px rgba(55, 151, 255, 0.1) !important;
+}
+
+.modal-team-switch.team-all .modal-team-btn[data-modal-team="0"].active {
+    color: #06130f !important;
+    background: linear-gradient(135deg, #a7ffd8 0%, #45d397 100%) !important;
+    box-shadow: 0 8px 22px rgba(69, 211, 151, 0.3) !important;
+}
+
+.modal-team-switch.team-t .modal-team-btn[data-modal-team="2"].active {
+    color: #171007 !important;
+    background: linear-gradient(135deg, #ffe28a 0%, #ffb12c 100%) !important;
+    box-shadow: 0 8px 22px rgba(255, 177, 44, 0.35) !important;
+}
+
+.modal-team-switch.team-ct .modal-team-btn[data-modal-team="3"].active {
+    color: #06101f !important;
+    background: linear-gradient(135deg, #8fcbff 0%, #248cff 100%) !important;
+    box-shadow: 0 8px 22px rgba(36, 140, 255, 0.35) !important;
+}
+
+.modal-team-switch.team-all .modal-team-btn.active,
+.modal-team-switch.team-t .modal-team-btn.active,
+.modal-team-switch.team-ct .modal-team-btn.active {
+    font-weight: 900 !important;
+}
+
+.modal-sidebar-workspace .modal-sticker-controls {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 30 !important;
+    display: grid !important;
+    gap: 10px !important;
+    padding: 0 0 12px !important;
+    margin: 0 0 2px !important;
+    background:
+        linear-gradient(180deg, rgba(20, 23, 31, 0.98) 0%, rgba(20, 23, 31, 0.94) 72%, rgba(20, 23, 31, 0) 100%) !important;
+    backdrop-filter: blur(14px) saturate(1.35) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(1.35) !important;
+}
+
+.modal-sidebar-workspace .modal-sticker-controls .modal-attachment-section-head {
+    margin-bottom: 0 !important;
+}
+
+.modal-sidebar-workspace .modal-sticker-slots {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+.modal-sidebar-workspace .modal-slot-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    padding: 0 6px !important;
+    border-radius: 13px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.modal-sidebar-workspace .modal-slot-btn-clear {
+    grid-column: 1 / -1 !important;
+    color: #ffb7b7 !important;
+    border-color: rgba(255, 104, 104, 0.32) !important;
+    background: rgba(255, 104, 104, 0.06) !important;
+}
+
+.modal-sidebar-workspace .modal-slot-btn.active {
+    color: #f4f7fb !important;
+    background: linear-gradient(180deg, rgba(42, 45, 54, 0.98), rgba(20, 23, 30, 0.98)) !important;
+    border-color: rgba(103, 182, 255, 0.34) !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24), 0 0 0 1px rgba(103, 182, 255, 0.12) inset !important;
+}
+
+/* Equipped skin color by loadout team */
+.weapon-card.skin-picker-card.active-card.active-team-all,
+.weapon-card.active-card.active-team-all {
+    border-color: rgba(69, 211, 151, 0.95) !important;
+    box-shadow: 0 0 0 1px rgba(69, 211, 151, 0.82), 0 18px 42px rgba(28, 176, 113, 0.18), 0 10px 40px rgba(0, 0, 0, 0.34) !important;
+}
+
+.weapon-card.skin-picker-card.active-card.active-team-t,
+.weapon-card.active-card.active-team-t {
+    border-color: rgba(255, 199, 76, 0.98) !important;
+    box-shadow: 0 0 0 1px rgba(255, 199, 76, 0.86), 0 18px 42px rgba(255, 177, 44, 0.18), 0 10px 40px rgba(0, 0, 0, 0.34) !important;
+}
+
+.weapon-card.skin-picker-card.active-card.active-team-ct,
+.weapon-card.active-card.active-team-ct {
+    border-color: rgba(104, 198, 255, 0.99) !important;
+    box-shadow: 0 0 0 1px rgba(104, 198, 255, 0.94), 0 0 0 4px rgba(58, 152, 255, 0.2), 0 18px 42px rgba(50, 136, 255, 0.26), 0 10px 40px rgba(0, 0, 0, 0.34) !important;
+}
+
+.weapon-card.skin-picker-card.active-team-all::after,
+.weapon-card.active-team-all::after {
+    background: linear-gradient(90deg, #28c984, #8fffd1) !important;
+}
+
+.weapon-card.skin-picker-card.active-team-t::after,
+.weapon-card.active-team-t::after {
+    background: linear-gradient(90deg, #ffb12c, #ffe28a) !important;
+}
+
+.weapon-card.skin-picker-card.active-team-ct::after,
+.weapon-card.active-team-ct::after {
+    background: linear-gradient(90deg, #3c95ff, #79e0ff) !important;
+}
+
+/* ===== Final Awesome Minimal Skins Override ===== */
+html,
+body.skins-page,
+body.skins-page .main-content,
+body.skins-page .container-fluid,
+body.skins-page .content-wrapper {
+    background-color: #0a0a0a !important;
+}
+
+body.skins-page,
+body.skins-page .main-content {
+    background: #0a0a0a !important;
+}
+
+body.skins-page::before,
+body.skins-page::after {
+    content: none !important;
+    display: none !important;
+}
+
+body.skins-page::before {
+    position: fixed !important;
+    inset: 0 !important;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(255, 255, 255, 0.03) 0%, transparent 40%),
+        radial-gradient(circle at 90% 90%, rgba(255, 255, 255, 0.03) 0%, transparent 40%),
+        radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.02) 0%, transparent 40%),
+        radial-gradient(circle at 10% 90%, rgba(255, 255, 255, 0.02) 0%, transparent 40%) !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+    animation: orbit 30s infinite linear !important;
+}
+
+body.skins-page::after {
+    display: none !important;
+}
+
+.skins-page-shell,
+.skins-page-wrapper,
+.skins-content-shell {
+    background: transparent !important;
+}
+
+#skinsContainer,
+.skins-grid-full {
+    background: transparent !important;
+}
+
+.weapons-menu-container,
+.weapon-card,
+.modal-content,
+.mobile-bottom-nav,
+.skins-mobile-shortcuts .category-tab {
+    border-radius: 8px !important;
+    background: rgba(24, 24, 24, 0.9) !important;
+    border: 1px solid rgba(255, 255, 255, 0.085) !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.weapon-card,
+.weapon-card:hover {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.weapon-card.skin-picker-card.active-card,
+.weapon-card.active-card {
+    box-shadow: none !important;
+}
+
+.modal-attachment-card.active-card {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.5) !important;
+    background: rgba(42, 42, 42, 0.96) !important;
+}
+
+.modal-attachment-card.active-card .weapon-card-subtitle,
+.modal-attachment-card.active-card .weapon-skin-title {
+    color: #fff !important;
+}
+
+.weapon-card:hover {
+    background: rgba(30, 30, 30, 0.95) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+.weapon-card::before,
+.weapon-card-image::after {
+    display: none !important;
+}
+
+.weapon-card::after {
+    display: none !important;
+}
+
+.weapon-img,
+.weapon-card:hover .weapon-img {
+    transform: none !important;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.28)) !important;
+}
+
+.weapon-card-info {
+    border-top-color: rgba(255, 255, 255, 0.075) !important;
+}
+
+.sideBtn,
+.category-tab,
+.btn-back-sidebar,
+.modal-sidebar-category,
+.settings,
+.revert {
+    border-radius: 8px !important;
+}
+
+.weapon-accessory-summary {
+    justify-content: center;
+}
+
+.weapon-accessory-pill {
+    max-width: 100%;
+    color: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.modal-skin-preview .weapon-attachment-layer--modal {
+    inset: 8% 12% 8% 12%;
+}
+
+@media (max-width: 980px) {
+    .skins-layout-row {
+        --bs-gutter-x: 0;
+    }
+
+    .skins-content-shell {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    #patternFloat .modal-dialog {
+        margin: 0.6rem;
+        max-width: calc(100vw - 1.2rem);
+    }
+
+    .modal-loadout-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .modal-sidebar-actions,
+    .modal-sticker-slots,
+    .modal-team-switch {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 640px) {
+    .skins-grid-full {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #patternFloat .modal-dialog,
+    #patternFloat .modal-content {
+        min-height: calc(100vh - 1.2rem);
+    }
+
+    #patternFloat .modal-body,
+    #patternFloat .modal-footer,
+    #patternFloat .modal-header {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    .modal-skin-preview img#modalImg {
+        width: 86% !important;
+    }
+}
+
+#patternFloat {
+    z-index: 21050 !important;
+}
+
+#patternFloat + .modal-backdrop,
+.modal-backdrop.show {
+    z-index: 21040 !important;
+}
+
+#patternFloat .modal-dialog {
+    margin-top: max(96px, 1.5rem) !important;
+    margin-bottom: 1.5rem !important;
+}
+
+@media (max-width: 900px) {
+    .mobile-bottom-nav {
+        gap: 8px;
+        padding: 10px;
+        overflow-x: auto;
+    }
+
+    .mobile-nav-item {
+        min-width: 88px;
+        flex: 0 0 auto;
+    }
+
+    .skins-mobile-shortcuts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+}
+
+@media (max-width: 640px) {
+    .skins-grid-full {
+        gap: 10px;
+    }
+
+    .mobile-nav-item span,
+    .skins-mobile-shortcuts .btn span small {
+        font-size: 0.72rem;
+    }
+
+    .btn-back-sidebar {
+        min-height: 46px;
+    }
+}
+
+/* Accessory Toolbar Design */
+.accessory-toolbar {
+    background: linear-gradient(180deg, rgba(40, 40, 45, 0.9) 0%, rgba(25, 25, 28, 0.95) 100%);
+    border: 0.5px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 20px 24px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    margin-bottom: 24px !important;
+}
+
+.accessory-toolbar label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 12px !important;
+}
+
+.accessory-toolbar .form-select {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    color: var(--text-primary);
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.accessory-toolbar .form-select:focus {
+    background: rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3), 0 0 0 2px rgba(10, 132, 255, 0.3);
+}
+
+.accessory-toolbar .btn {
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-weight: 600;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accessory-toolbar #stickerSlotButtons .btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-secondary);
+}
+
+.accessory-toolbar #stickerSlotButtons .btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.accessory-toolbar #stickerSlotButtons .btn.btn-primary {
+    background: linear-gradient(135deg, #0A84FF 0%, #0066CC 100%);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 4px 15px rgba(10, 132, 255, 0.4);
+}
+
+.accessory-toolbar #resetStickerSlotBtn {
+    border-radius: 12px;
+    padding: 10px 18px;
+    background: rgba(255, 59, 48, 0.1);
+    border: 1px solid rgba(255, 59, 48, 0.3);
+    color: #FF3B30;
+}
+
+.accessory-toolbar #resetStickerSlotBtn:hover {
+    background: rgba(255, 59, 48, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Final skins stability patch */
+body.skins-page .main-content {
+    min-height: auto !important;
+    padding-bottom: 64px !important;
+    overflow: visible !important;
+}
+
+.skins-page-shell {
+    padding-top: 18px !important;
+    padding-bottom: 72px !important;
+}
+
+.skins-page-shell::before {
+    display: none !important;
+}
+
+.skins-page-wrapper {
+    min-height: auto !important;
+    padding-bottom: 24px !important;
+}
+
+.skins-layout-row {
+    align-items: flex-start !important;
+}
+
+.skins-sidebar-col .weapons-menu-container {
+    width: 232px !important;
+    padding: 14px !important;
+    border-radius: 18px !important;
+}
+
+.skins-sidebar-col .sideBtn,
+.skins-sidebar-col .btn-back-sidebar {
+    min-height: 52px !important;
+    padding: 12px 14px !important;
+    border-radius: 16px !important;
+}
+
+.skins-sidebar-col .weapons-menu-title {
+    margin: 14px 0 8px 12px !important;
+}
+
+.skins-content-col {
+    padding-bottom: 16px !important;
+}
+
+.skins-grid-full {
+    align-content: start !important;
+    padding-bottom: 32px !important;
+}
+
+.glass-footer {
+    position: relative !important;
+    z-index: 3 !important;
+}
+
+#patternFloat .modal-dialog {
+    width: min(980px, calc(100vw - 32px)) !important;
+    max-width: min(980px, calc(100vw - 32px)) !important;
+    margin-top: max(88px, 1rem) !important;
+}
+
+.modal-loadout-layout {
+    grid-template-columns: 332px minmax(0, 1fr) !important;
+    gap: 18px !important;
+}
+
+.modal-attachment-sidebar,
+.modal-main-panel {
+    border-radius: 22px !important;
+}
+
+.modal-sidebar-workspace {
+    min-height: 500px !important;
+    max-height: 500px !important;
+}
+
+.modal-sidebar-workspace .modal-attachment-card .weapon-card-image {
+    height: 100px !important;
+}
+
+.modal-main-panel > .modal-skin-preview {
+    min-height: 280px !important;
+    max-height: 280px !important;
+}
+
+.modal-main-panel > .modal-skin-preview #modalImg {
+    max-width: 78% !important;
+    max-height: 250px !important;
+}
+
+.modal-skin-preview .weapon-attachment-layer--modal {
+    inset: 12% 14% 12% 14% !important;
+}
+
+.weapon-sticker {
+    width: clamp(20px, 9%, 30px) !important;
+}
+
+.weapon-keychain {
+    width: clamp(22px, 12%, 36px) !important;
+    right: 14% !important;
+    bottom: 19% !important;
+    transform: rotate(10deg) !important;
+    transform-origin: top center !important;
+}
+
+.weapon-sticker--slot-1 {
+    left: 27% !important;
+    top: 36% !important;
+}
+
+.weapon-sticker--slot-2 {
+    left: 42% !important;
+    top: 29% !important;
+}
+
+.weapon-sticker--slot-3 {
+    left: 57% !important;
+    top: 39% !important;
+}
+
+.weapon-sticker--slot-4 {
+    left: 68% !important;
+    top: 31% !important;
+}
+
+.weapon-attachment-layer--modal .weapon-sticker {
+    width: clamp(24px, 8%, 36px) !important;
+}
+
+.weapon-attachment-layer--modal .weapon-keychain {
+    width: clamp(28px, 10%, 44px) !important;
+    right: 15% !important;
+    bottom: 20% !important;
+}
+
+@media (max-width: 1199px) {
+    .skins-page-shell {
+        padding-top: 12px !important;
+        padding-bottom: 52px !important;
+    }
+
+    .skins-content-col {
+        padding-bottom: 0 !important;
+    }
+}
+
+@media (max-width: 991px) {
+    #patternFloat .modal-dialog {
+        width: min(100vw - 20px, 920px) !important;
+        max-width: min(100vw - 20px, 920px) !important;
+    }
+
+    .modal-loadout-layout {
+        grid-template-columns: 1fr !important;
+    }
+
+    .modal-sidebar-workspace {
+        min-height: 360px !important;
+        max-height: 360px !important;
+    }
+
+    .modal-main-panel > .modal-skin-preview {
+        min-height: 220px !important;
+        max-height: 220px !important;
+    }
+}
+
+/* Final admin-approved skins overrides */
+body.skins-page .skins-sidebar-col {
+    position: relative;
+}
+
+body.skins-page .skins-sidebar-col .weapons-menu-container {
+    width: 236px !important;
+    padding: 16px !important;
+    border-radius: 24px !important;
+    background: linear-gradient(180deg, rgba(14, 14, 16, 0.82), rgba(8, 8, 10, 0.9)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.34) !important;
+    backdrop-filter: blur(18px) saturate(1.15) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(1.15) !important;
+}
+
+body.skins-page .skins-sidebar-col .weapons-menu-title {
+    color: rgba(255, 255, 255, 0.56) !important;
+    letter-spacing: 0.14em !important;
+}
+
+body.skins-page .skins-sidebar-col .menu-divider {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent) !important;
+    height: 1px !important;
+    margin: 12px 10px !important;
+}
+
+body.skins-page .skins-sidebar-col .sideBtn,
+body.skins-page .skins-sidebar-col .btn-back-sidebar {
+    min-height: 56px !important;
+    padding: 12px 15px !important;
+    border-radius: 18px !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid transparent !important;
+    color: rgba(244, 247, 251, 0.84) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+}
+
+body.skins-page .skins-sidebar-col .sideBtn:hover,
+body.skins-page .skins-sidebar-col .btn-back-sidebar:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    transform: none !important;
+}
+
+body.skins-page .skins-sidebar-col .sideBtn.active-side {
+    background: linear-gradient(180deg, rgba(60, 64, 78, 0.98), rgba(30, 33, 40, 0.98)) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #f4f7fb !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28) !important;
+}
+
+body.skins-page .skins-sidebar-col .sideBtnImg,
+body.skins-page .skins-sidebar-col .sideBtnI {
+    filter: brightness(0) invert(1) !important;
+    color: rgba(255, 255, 255, 0.88) !important;
+}
+
+body.skins-page .skins-sidebar-col .sideBtn.active-side .sideBtnImg,
+body.skins-page .skins-sidebar-col .sideBtn.active-side .sideBtnI {
+    filter: none !important;
+    color: #fff !important;
+}
+
+#patternFloat {
+    overflow: hidden !important;
+    padding: 24px 0 !important;
+}
+
+#patternFloat .modal-dialog {
+    display: flex !important;
+    align-items: center !important;
+    min-height: calc(100vh - 48px) !important;
+    width: min(1020px, calc(100vw - 32px)) !important;
+    max-width: min(1020px, calc(100vw - 32px)) !important;
+    margin: 0 auto !important;
+}
+
+#patternFloat .modal-content {
+    width: 100% !important;
+    max-height: calc(100vh - 48px) !important;
+    overflow: hidden !important;
+}
+
+#patternFloat .modal-body {
+    overflow: hidden !important;
+}
+
+#patternFloat .modal-loadout-layout {
+    grid-template-columns: 320px minmax(0, 1fr) !important;
+    gap: 18px !important;
+    align-items: stretch !important;
+}
+
+#patternFloat .modal-attachment-sidebar {
+    background: linear-gradient(180deg, rgba(18, 19, 24, 0.94), rgba(14, 15, 19, 0.98)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: none !important;
+}
+
+#patternFloat .modal-sidebar-workspace {
+    min-height: 0 !important;
+    max-height: 520px !important;
+    overflow: auto !important;
+    padding-right: 4px !important;
+}
+
+#patternFloat .modal-main-panel {
+    min-height: 0 !important;
+    max-height: 100% !important;
+    overflow: auto !important;
+}
+
+#patternFloat .modal-main-panel > .modal-skin-preview {
+    min-height: 260px !important;
+    max-height: 260px !important;
+}
+
+#patternFloat .modal-main-panel > .modal-skin-preview #modalImg {
+    max-width: 76% !important;
+    max-height: 230px !important;
+}
+
+@media (max-width: 991px) {
+    #patternFloat {
+        padding: 12px 0 !important;
+    }
+
+    #patternFloat .modal-dialog {
+        min-height: calc(100vh - 24px) !important;
+        width: min(100vw - 16px, 920px) !important;
+        max-width: min(100vw - 16px, 920px) !important;
+    }
+
+    #patternFloat .modal-content {
+        max-height: calc(100vh - 24px) !important;
+    }
+
+    #patternFloat .modal-loadout-layout {
+        grid-template-columns: 1fr !important;
+    }
+
+    #patternFloat .modal-sidebar-workspace,
+    #patternFloat .modal-main-panel {
+        max-height: none !important;
+    }
+}
+
+/* Runtime stability and responsive cleanup */
+body.skins-page .skins-page-shell,
+body.skins-page .skins-page-wrapper,
+body.skins-page .skins-content-shell,
+body.skins-page .skins-content-col {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+body.skins-page .skins-page-wrapper {
+    padding-bottom: 12px !important;
+}
+
+body.skins-page .skins-content-shell {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+body.skins-page .skins-grid-full {
+    align-content: start !important;
+}
+
+body.skins-page .skins-sidebar-col .weapons-menu-container {
+    background:
+        linear-gradient(180deg, rgba(15, 15, 17, 0.88), rgba(7, 7, 9, 0.94)) !important;
+}
+
+body.skins-page .skins-sidebar-col .sideBtn,
+body.skins-page .skins-sidebar-col .btn-back-sidebar {
+    box-shadow: none !important;
+}
+
+body.skins-page .skins-sidebar-col .sideBtn.active-side {
+    background: linear-gradient(180deg, rgba(60, 64, 78, 0.98), rgba(30, 33, 40, 0.98)) !important;
+}
+
+#patternFloat .modal-main-panel {
+    overflow: hidden !important;
+}
+
+#patternFloat .modal-finish-card {
+    margin-bottom: 0 !important;
+}
+
+@media (min-width: 992px) {
+    .skins-mobile-tools,
+    .skins-mobile-only,
+    .mobile-bottom-nav {
+        display: none !important;
+    }
+
+    .skins-desktop-only {
+        display: block !important;
+    }
+}
+
+@media (max-width: 991px) {
+    body.skins-page .main-content {
+        padding-bottom: 110px !important;
+    }
+
+    body.skins-page .skins-page-shell {
+        padding-bottom: 20px !important;
+    }
+
+    body.skins-page .skins-content-shell {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .skins-layout-row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .skins-content-col {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .skins-mobile-tools {
+        display: block !important;
+    }
+
+    .skins-desktop-only {
+        display: none !important;
+    }
+
+    .skins-mobile-only {
+        display: block !important;
+    }
+
+    .mobile-bottom-nav {
+        background: linear-gradient(180deg, rgba(16, 16, 18, 0.94), rgba(10, 10, 12, 0.98)) !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+        box-shadow: 0 -14px 34px rgba(0, 0, 0, 0.34) !important;
+        backdrop-filter: blur(20px) saturate(1.1) !important;
+        -webkit-backdrop-filter: blur(20px) saturate(1.1) !important;
+    }
+
+    #patternFloat {
+        padding: 8px 0 !important;
+    }
+
+    #patternFloat .modal-dialog {
+        min-height: calc(100vh - 16px) !important;
+        width: min(100vw - 12px, 920px) !important;
+        max-width: min(100vw - 12px, 920px) !important;
+    }
+
+    #patternFloat .modal-content {
+        max-height: calc(100vh - 16px) !important;
+        border-radius: 22px !important;
+    }
+}
+
+@media (max-width: 640px) {
+    body.skins-page .main-content {
+        padding-bottom: 116px !important;
+    }
+
+    .skins-grid-full {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .weapon-card-image,
+    .skin-picker-image {
+        height: 150px !important;
+        padding: 16px 10px 12px !important;
+    }
+
+    .weapon-card-info {
+        padding: 12px !important;
+    }
+
+    .weapon-skin-title {
+        font-size: 0.88rem !important;
+    }
+
+    .weapon-paint-title,
+    .weapon-card-subtitle,
+    .weapon-card-tag,
+    .weapon-card-hint {
+        font-size: 0.69rem !important;
+    }
+
+    #patternFloat .modal-body,
+    #patternFloat .modal-header,
+    #patternFloat .modal-footer {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    #patternFloat .modal-sidebar-workspace {
+        max-height: 280px !important;
+    }
+
+    #patternFloat .modal-main-panel > .modal-skin-preview {
+        min-height: 180px !important;
+        max-height: 180px !important;
+    }
+
+    #patternFloat .modal-main-panel > .modal-skin-preview #modalImg {
+        max-width: 84% !important;
+        max-height: 156px !important;
+    }
+
+    .mobile-nav-item span {
+        font-size: 0.62rem !important;
+    }
+}
+
+body.skins-page .skins-page-shell,
+body.skins-page .skins-content-shell {
+    width: min(1320px, calc(100vw - 24px)) !important;
+    max-width: min(1320px, calc(100vw - 24px)) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Stable sidebar layout: compact controls, no full-height glass panel. */
+@media (min-width: 992px) {
+    body.skins-page .skins-layout-row {
+        display: grid !important;
+        grid-template-columns: 196px minmax(0, 1fr);
+        gap: 18px;
+        margin: 0 !important;
+    }
+
+    body.skins-page .skins-sidebar-col {
+        width: 196px !important;
+        padding: 0 !important;
+    }
+
+    body.skins-page .skins-content-col {
+        width: auto !important;
+        min-width: 0;
+        padding: 0 !important;
+        margin-bottom: 24px !important;
+    }
+
+    body.skins-page .skins-sidebar-col .weapons-menu-container {
+        position: sticky !important;
+        top: 88px !important;
+        width: 196px !important;
+        min-height: 0 !important;
+        padding: 10px !important;
+        border-radius: 12px !important;
+        background: #111214 !important;
+        border: 1px solid rgba(255, 255, 255, .08) !important;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, .18) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    body.skins-page .skins-sidebar-col .weapons-menu-title {
+        margin: 7px 9px 6px !important;
+        color: rgba(255, 255, 255, .42) !important;
+        font-size: .64rem !important;
+        line-height: 1.2;
+        letter-spacing: .11em !important;
+        font-weight: 800 !important;
+    }
+
+    body.skins-page .skins-sidebar-col .sideBtn,
+    body.skins-page .skins-sidebar-col .btn-back-sidebar {
+        width: 100%;
+        min-height: 40px !important;
+        padding: 8px 10px !important;
+        gap: 9px !important;
+        border: 1px solid transparent !important;
+        border-radius: 8px !important;
+        background: transparent !important;
+        color: rgba(255, 255, 255, .68) !important;
+        font-size: .83rem !important;
+        font-weight: 650 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    body.skins-page .skins-sidebar-col .sideBtn:hover,
+    body.skins-page .skins-sidebar-col .btn-back-sidebar:hover {
+        color: #fff !important;
+        background: rgba(255, 255, 255, .055) !important;
+        border-color: rgba(255, 255, 255, .06) !important;
+    }
+
+    body.skins-page .skins-sidebar-col .sideBtn.active-side {
+        color: #fff !important;
+        background: rgba(255, 255, 255, .09) !important;
+        border-color: rgba(255, 255, 255, .09) !important;
+        box-shadow: inset 3px 0 0 #fff !important;
+    }
+
+    body.skins-page .skins-sidebar-col .sideBtnImg,
+    body.skins-page .skins-sidebar-col .sideBtnI {
+        width: 17px !important;
+        min-width: 17px !important;
+        height: 17px !important;
+        font-size: .84rem !important;
+        opacity: .72;
+    }
+
+    body.skins-page .skins-sidebar-col .menu-divider {
+        height: 1px !important;
+        margin: 8px 6px !important;
+        background: rgba(255, 255, 255, .07) !important;
+    }
+}
+
+@media (max-width: 991px) {
+    .skins-mobile-tools {
+        position: fixed;
+        z-index: 1050;
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        display: grid !important;
+        gap: 6px;
+        pointer-events: none;
+    }
+
+    .mobile-bottom-nav,
+    .skins-mobile-shortcuts {
+        pointer-events: auto;
+        border: 1px solid rgba(255, 255, 255, .09) !important;
+        border-radius: 12px !important;
+        background: rgba(14, 15, 17, .96) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, .32) !important;
+    }
+
+    .mobile-bottom-nav {
+        position: static !important;
+        display: flex !important;
+        justify-content: flex-start !important;
+        gap: 2px;
+        padding: 5px !important;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .mobile-bottom-nav::-webkit-scrollbar { display: none; }
+
+    .mobile-nav-item {
+        flex: 1 0 68px;
+        min-height: 52px !important;
+        padding: 6px 4px !important;
+        border-radius: 8px !important;
+    }
+
+    .mobile-nav-item.active-side {
+        background: rgba(255, 255, 255, .1) !important;
+        color: #fff !important;
+    }
+
+    .skins-mobile-shortcuts {
+        display: flex !important;
+        gap: 4px;
+        padding: 5px !important;
+    }
+
+    .skins-mobile-shortcuts .category-tab {
+        flex: 1;
+        min-height: 38px !important;
+        margin: 0 !important;
+        padding: 6px 8px !important;
+        border-radius: 8px !important;
+        font-size: .72rem !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skins-page *,
+    .skins-page *::before,
+    .skins-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* Skins navigation v3: consistent SVG color and balanced desktop sidebar. */
+body.skins-page {
+    overflow-x: hidden;
+}
+
+@media (min-width: 992px) {
+    body.skins-page .skins-layout-row {
+        grid-template-columns: 224px minmax(0, 1fr) !important;
+        gap: 22px !important;
+    }
+
+    body.skins-page .skins-sidebar-col,
+    body.skins-page .skins-sidebar-col .weapons-menu-container {
+        width: 224px !important;
+    }
+
+    body.skins-page .skins-sidebar-col .weapons-menu-container {
+        top: 94px !important;
+        padding: 12px !important;
+        overflow: hidden;
+        border-radius: 18px !important;
+        border-color: rgba(255, 255, 255, .085) !important;
+        background:
+            radial-gradient(circle at 18% 0%, rgba(255, 173, 72, .055), transparent 38%),
+            linear-gradient(180deg, rgba(22, 23, 27, .98), rgba(14, 15, 18, .98)) !important;
+        box-shadow: 0 18px 46px rgba(0, 0, 0, .28) !important;
+    }
+
+    body.skins-page .skins-sidebar-col .weapons-menu-title {
+        margin: 9px 10px 7px !important;
+        color: rgba(255, 255, 255, .43) !important;
+        font-size: .66rem !important;
+        letter-spacing: .13em !important;
+    }
+
+    body.skins-page .skins-sidebar-col .sideBtn,
+    body.skins-page .skins-sidebar-col .btn-back-sidebar {
+        position: relative;
+        min-height: 44px !important;
+        padding: 9px 12px !important;
+        gap: 11px !important;
+        border-radius: 11px !important;
+        color: rgba(244, 246, 251, .72) !important;
+        font-size: .86rem !important;
+        font-weight: 680 !important;
+        transition: color .16s ease, background-color .16s ease, border-color .16s ease !important;
+    }
+
+    body.skins-page .skins-sidebar-col .sideBtn:hover,
+    body.skins-page .skins-sidebar-col .btn-back-sidebar:hover {
+        color: #fff !important;
+        background: rgba(255, 255, 255, .06) !important;
+        border-color: rgba(255, 255, 255, .075) !important;
+    }
+
+    body.skins-page .skins-sidebar-col .sideBtn.active-side {
+        color: #fff !important;
+        background: linear-gradient(90deg, rgba(255, 163, 52, .16), rgba(255, 255, 255, .055)) !important;
+        border-color: rgba(255, 174, 75, .2) !important;
+        box-shadow: inset 3px 0 0 #ffad4a !important;
+    }
+
+    body.skins-page .skins-sidebar-col .sideBtnImg,
+    body.skins-page .skins-sidebar-col .sideBtnI,
+    body.skins-page .skins-sidebar-col .sideBtn.active-side .sideBtnImg,
+    body.skins-page .skins-sidebar-col .sideBtn.active-side .sideBtnI {
+        width: 19px !important;
+        min-width: 19px !important;
+        height: 19px !important;
+        color: rgba(255, 255, 255, .88) !important;
+        filter: brightness(0) invert(1) !important;
+        opacity: .82 !important;
+    }
+
+    body.skins-page .skins-sidebar-col .sideBtn.active-side .sideBtnImg,
+    body.skins-page .skins-sidebar-col .sideBtn.active-side .sideBtnI {
+        opacity: 1 !important;
+    }
+
+    body.skins-page .skins-sidebar-col .menu-divider {
+        margin: 10px 7px !important;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,.1), transparent) !important;
+    }
+}
+
+@media (max-width: 991px) {
+    body.skins-page .mobile-nav-item img,
+    body.skins-page .mobile-nav-item i,
+    body.skins-page .mobile-nav-item.active-side img,
+    body.skins-page .mobile-nav-item.active-side i {
+        filter: brightness(0) invert(1) !important;
+        color: rgba(255, 255, 255, .86) !important;
+        opacity: .78;
+    }
+
+    body.skins-page .mobile-nav-item.active-side {
+        color: #fff !important;
+        background: linear-gradient(180deg, rgba(255, 173, 74, .16), rgba(255, 255, 255, .06)) !important;
+        box-shadow: inset 0 2px 0 rgba(255, 173, 74, .72) !important;
+    }
+
+    body.skins-page .mobile-nav-item.active-side img,
+    body.skins-page .mobile-nav-item.active-side i {
+        opacity: 1;
+    }
+}
+
+/* Final desktop sidebar presentation. */
+@media (min-width: 992px) {
+    body.skins-page .skins-layout-row { grid-template-columns: 210px minmax(0, 1fr) !important; gap: 24px !important; }
+    body.skins-page .skins-sidebar-col,
+    body.skins-page .skins-sidebar-col .weapons-menu-container { width: 210px !important; }
+    body.skins-page .skins-sidebar-col .weapons-menu-container {
+        top: 92px !important;
+        padding: 4px !important;
+        overflow: visible !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+    body.skins-page .skins-sidebar-col .weapons-menu-title {
+        margin: 12px 12px 7px !important;
+        color: rgba(255,255,255,.36) !important;
+        font-size: .64rem !important;
+        letter-spacing: .15em !important;
+    }
+    body.skins-page .skins-sidebar-col .sideBtn,
+    body.skins-page .skins-sidebar-col .btn-back-sidebar {
+        min-height: 46px !important;
+        margin: 3px 0 !important;
+        padding: 10px 12px !important;
+        gap: 12px !important;
+        border: 1px solid transparent !important;
+        border-radius: 13px !important;
+        background: transparent !important;
+        color: rgba(244,246,251,.66) !important;
+        font-size: .88rem !important;
+        font-weight: 700 !important;
+        box-shadow: none !important;
+    }
+    body.skins-page .skins-sidebar-col .sideBtn:hover,
+    body.skins-page .skins-sidebar-col .btn-back-sidebar:hover {
+        color: #fff !important;
+        border-color: rgba(255,255,255,.07) !important;
+        background: rgba(255,255,255,.045) !important;
+        transform: translateX(2px) !important;
+    }
+    body.skins-page .skins-sidebar-col .sideBtn.active-side {
+        color: #fff !important;
+        border-color: rgba(255,255,255,.11) !important;
+        background: linear-gradient(90deg, rgba(255,255,255,.105), rgba(255,255,255,.035)) !important;
+        box-shadow: inset 2px 0 0 rgba(255,255,255,.92), 0 8px 24px rgba(0,0,0,.16) !important;
+        transform: none !important;
+    }
+    body.skins-page .skins-sidebar-col .sideBtnImg,
+    body.skins-page .skins-sidebar-col .sideBtnI,
+    body.skins-page .skins-sidebar-col .sideBtn.active-side .sideBtnImg,
+    body.skins-page .skins-sidebar-col .sideBtn.active-side .sideBtnI {
+        width: 20px !important;
+        min-width: 20px !important;
+        height: 20px !important;
+        font-size: .9rem !important;
+        filter: brightness(0) invert(1) !important;
+        color: #fff !important;
+        opacity: .76 !important;
+    }
+    body.skins-page .skins-sidebar-col .sideBtn.active-side .sideBtnImg,
+    body.skins-page .skins-sidebar-col .sideBtn.active-side .sideBtnI { opacity: 1 !important; }
+    body.skins-page .skins-sidebar-col .menu-divider {
+        height: 1px !important;
+        margin: 11px 9px !important;
+        background: linear-gradient(90deg, rgba(255,255,255,.09), transparent) !important;
+    }
+}

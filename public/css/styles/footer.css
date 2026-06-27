@@ -1,0 +1,2069 @@
+/* ===== FOOTER STYLES ===== */
+.glass-footer {
+    background: var(--bg-surface);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.8);
+    border-top: 0.5px solid var(--border-main);
+    padding: 1rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+    opacity: 0.2;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        text-align: center;
+    }
+
+    .footer-col-left,
+    .footer-col-center,
+    .footer-col-right {
+        text-align: center !important;
+    }
+
+    .footer-social-list {
+        justify-content: center !important;
+    }
+}
+
+.footer-col-left {
+    text-align: left;
+}
+
+.footer-col-center {
+    text-align: center;
+}
+
+.footer-col-right {
+    text-align: right;
+}
+
+.footer-heading {
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 1.2rem;
+}
+
+.footer-grid--split {
+    grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.6fr);
+    gap: 4.5rem;
+}
+
+.footer-nav-link {
+    display: inline-flex;
+    color: var(--text-secondary) !important;
+    font-size: 0.95rem;
+    text-decoration: none;
+    padding: 6px 0;
+    transition: var(--transition-bounce);
+    font-weight: 500;
+}
+
+.footer-nav-link:hover {
+    color: var(--text-primary) !important;
+    transform: translateY(-1px);
+}
+
+.footer-user-text {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.footer-social-list {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.footer-social-link-icon {
+    font-size: 1.25rem;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(120, 120, 128, 0.1);
+    border: 0.5px solid var(--border-main);
+    color: var(--text-primary) !important;
+    text-decoration: none;
+    transition: var(--transition-bounce);
+}
+
+.footer-social-link-icon:hover {
+    background: var(--accent-primary);
+    color: white !important;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px var(--accent-glow);
+}
+
+.footer-bottom {
+    border-top: 0.5px solid var(--border-main);
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer-bottom small {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.75rem;
+}
+
+.footer-bottom a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+.footer-site-name {
+    color: var(--text-primary);
+    font-size: 1.55rem;
+    font-weight: 900;
+    margin-bottom: 0.8rem;
+}
+
+.footer-site-text {
+    max-width: 420px;
+}
+
+.footer-links-column {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+}
+
+.footer-links-stack--rows {
+    width: 100%;
+    display: grid;
+    gap: 16px;
+}
+
+.footer-links-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 16px 28px;
+}
+
+.footer-bottom-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.footer-contact-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-main);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary) !important;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+    cursor: pointer;
+}
+
+.footer-contact-trigger:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.16);
+    transform: translateY(-1px);
+}
+
+.footer-contact-trigger--link {
+    border-style: dashed;
+}
+
+.footer-contact-modal__content {
+    border-radius: 20px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    background: rgba(18, 18, 20, 0.96) !important;
+    color: var(--text-primary);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+}
+
+.footer-contact-modal__header,
+.footer-contact-modal__footer {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.footer-contact-modal__header {
+    padding: 18px 20px 12px;
+}
+
+.footer-contact-modal__body {
+    padding: 14px 20px 18px;
+}
+
+.footer-contact-modal__footer {
+    padding: 0 20px 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.footer-contact-modal__eyebrow {
+    margin-bottom: 6px;
+    color: rgba(255, 255, 255, 0.44);
+    font-size: 0.72rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.footer-contact-modal__title {
+    margin: 0;
+    color: #fff;
+    font-size: 1.12rem;
+    font-weight: 900;
+}
+
+.footer-contact-modal__text {
+    margin-bottom: 14px;
+    color: rgba(255, 255, 255, 0.62);
+    line-height: 1.6;
+}
+
+.footer-contact-modal__field {
+    display: grid;
+    gap: 8px;
+}
+
+.footer-contact-modal__field span {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.footer-contact-modal__field input {
+    min-height: 48px;
+    padding: 0 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.045);
+    color: #fff;
+}
+
+.footer-contact-modal__button {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #f1f1f1;
+    color: #111;
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.footer-contact-modal__button--secondary {
+    background: rgba(255, 255, 255, 0.045);
+    color: #fff;
+}
+
+/* ===== Shared notifications and deposit modal polish ===== */
+.app-toast-stack {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 10000;
+    display: grid;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.app-toast {
+    min-width: 260px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    background: rgba(17, 22, 32, 0.86);
+    color: var(--text-primary);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: .22s ease;
+}
+
+.app-toast.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+.app-toast--error {
+    border-color: rgba(255, 77, 109, 0.32);
+}
+
+.app-toast i {
+    color: var(--accent-primary);
+}
+
+.app-toast--error i {
+    color: #ff4d6d;
+}
+
+.deposit-modal-content {
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.13) !important;
+    border-radius: 26px !important;
+    background: rgba(12,16,25,0.74) !important;
+    color: #fff;
+    backdrop-filter: blur(26px) saturate(1.45) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(1.45) !important;
+    box-shadow: 0 32px 90px rgba(0,0,0,.58) !important;
+}
+
+.deposit-modal-body {
+    padding: 18px !important;
+}
+
+.deposit-stepper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 18px !important;
+}
+
+.deposit-stepper span {
+    height: 8px !important;
+    min-height: 8px !important;
+    overflow: hidden;
+    text-indent: -999px;
+    border-radius: 999px !important;
+    background: rgba(255,255,255,.12) !important;
+    border: 0 !important;
+}
+
+.deposit-stepper span.active {
+    background: linear-gradient(90deg,#23e4ff,#55f0b0) !important;
+    box-shadow: 0 0 18px rgba(35,228,255,.32);
+}
+
+.deposit-modal-title {
+    font-size: 1.25rem;
+    font-weight: 900;
+}
+
+.deposit-section-label {
+    color: rgba(255,255,255,.5) !important;
+    font-size: .72rem !important;
+    font-weight: 900 !important;
+    letter-spacing: .07em !important;
+}
+
+.deposit-currency-select,
+.deposit-modal-content .admin-input,
+.deposit-modal-content input,
+.deposit-modal-content select {
+    min-height: 46px;
+    border: 1px solid rgba(255,255,255,.12) !important;
+    border-radius: 14px !important;
+    background: rgba(255,255,255,.07) !important;
+    color: #fff !important;
+}
+
+.deposit-rate-preview,
+.deposit-live-conversion,
+.deposit-summary-box,
+.instructions-box {
+    border: 1px solid rgba(255,255,255,.1) !important;
+    border-radius: 18px !important;
+    background: rgba(255,255,255,.045) !important;
+}
+
+.preset-sums-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.preset-btn {
+    min-height: 52px;
+    border: 1px solid rgba(255,255,255,.1) !important;
+    border-radius: 16px !important;
+    background: rgba(255,255,255,.052) !important;
+    color: #fff !important;
+    font-weight: 900;
+}
+
+.preset-btn:hover,
+.preset-btn.active {
+    border-color: rgba(35,228,255,.46) !important;
+    background: rgba(35,228,255,.1) !important;
+    transform: translateY(-1px);
+}
+
+.deposit-amount-input {
+    min-height: 62px !important;
+    border-radius: 18px !important;
+    color: #65efff !important;
+    font-size: 1.55rem !important;
+    font-weight: 950 !important;
+    background: rgba(255,255,255,.075) !important;
+}
+
+.payment-method-item {
+    width: 100%;
+    border: 1px solid rgba(255,255,255,.1) !important;
+    border-radius: 18px !important;
+    background: rgba(255,255,255,.045) !important;
+}
+
+.payment-method-item.active {
+    border-color: rgba(35,228,255,.5) !important;
+    background: rgba(35,228,255,.09) !important;
+}
+
+.btn-deposit-next {
+    min-height: 52px;
+    border: 0 !important;
+    border-radius: 17px !important;
+    background: linear-gradient(135deg,#23e4ff,#0c92c7) !important;
+    color: #fff !important;
+    font-weight: 950 !important;
+    box-shadow: 0 14px 30px rgba(0,180,219,.25) !important;
+}
+
+.btn-deposit-next:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 576px) {
+    .preset-sums-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-grid--split {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .footer-links-column {
+        justify-content: flex-start;
+    }
+
+    .footer-links-row {
+        justify-content: flex-start;
+        gap: 10px 18px;
+    }
+
+    .footer-bottom-actions {
+        justify-content: flex-start;
+    }
+}
+
+/* ===== Deposit flow v2: pay currency -> receive internal coins ===== */
+.deposit-dialog {
+    max-width: 760px;
+}
+
+.deposit-modal-v2 {
+    background:
+        radial-gradient(circle at 16% 0%, rgba(35, 228, 255, 0.12), transparent 34%),
+        linear-gradient(145deg, rgba(15, 18, 27, 0.92), rgba(8, 10, 16, 0.86)) !important;
+}
+
+.deposit-modal-v2 .deposit-modal-header {
+    padding: 20px 20px 10px;
+}
+
+.deposit-modal-subtitle {
+    margin-top: 4px;
+    color: rgba(255,255,255,.48);
+    font-size: .82rem;
+    font-weight: 650;
+}
+
+.deposit-modal-v2 .deposit-modal-body {
+    padding: 14px 20px 20px !important;
+}
+
+.deposit-step-panel {
+    animation: depositPanelIn .24s ease both;
+}
+
+@keyframes depositPanelIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.deposit-step-head {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 14px;
+}
+
+.deposit-step-head--row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.deposit-step-head span,
+.deposit-quick-title {
+    color: rgba(255,255,255,.42);
+    font-size: .7rem;
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.deposit-step-head strong {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 950;
+}
+
+.deposit-currency-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.deposit-currency-menu {
+    display: none;
+    margin-top: -4px;
+}
+
+.deposit-currency-menu.open {
+    display: grid;
+    animation: depositPanelIn .18s ease both;
+}
+
+.deposit-currency-option,
+.deposit-loading-card {
+    min-height: 58px;
+    display: grid;
+    align-content: center;
+    gap: 2px;
+    padding: 10px 12px;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 16px;
+    background: rgba(255,255,255,.048);
+    color: #fff;
+    text-align: left;
+    transition: .18s ease;
+}
+
+.deposit-currency-option:hover,
+.deposit-currency-option.active {
+    border-color: rgba(35,228,255,.56);
+    background: rgba(35,228,255,.105);
+    transform: translateY(-1px);
+}
+
+.deposit-loading-card--error {
+    width: 100%;
+    grid-column: 1 / -1;
+    cursor: pointer;
+    border-color: rgba(255, 77, 109, .26);
+    background: rgba(255, 77, 109, .08);
+    color: #ffb0bd;
+    text-align: center;
+    justify-items: center;
+}
+
+.deposit-currency-option strong {
+    font-size: .96rem;
+    font-weight: 950;
+}
+
+.deposit-currency-option span,
+.deposit-loading-card {
+    color: rgba(255,255,255,.52);
+    font-size: .74rem;
+    font-weight: 750;
+}
+
+.deposit-pay-editor {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 190px;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.deposit-amount-card,
+.deposit-currency-current {
+    min-height: 78px;
+    padding: 13px 15px;
+    border: 1px solid rgba(255,255,255,.11);
+    border-radius: 20px;
+    background: rgba(255,255,255,.055);
+}
+
+.deposit-amount-card {
+    display: grid;
+    gap: 6px;
+}
+
+.deposit-amount-card span,
+.deposit-currency-current span,
+.deposit-conversion-card span,
+.deposit-choice-summary span {
+    color: rgba(255,255,255,.48);
+    font-size: .72rem;
+    font-weight: 900;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.deposit-amount-card input {
+    width: 100%;
+    border: 0 !important;
+    background: transparent !important;
+    color: #fff !important;
+    outline: 0;
+    font-size: 1.85rem;
+    font-weight: 950;
+    line-height: 1;
+}
+
+.deposit-currency-current {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "label icon"
+        "code icon";
+    align-items: center;
+    color: #fff;
+    text-align: left;
+}
+
+.deposit-currency-current span {
+    grid-area: label;
+}
+
+.deposit-currency-current strong {
+    grid-area: code;
+    font-size: 1.4rem;
+    font-weight: 950;
+}
+
+.deposit-currency-current i {
+    grid-area: icon;
+    color: rgba(255,255,255,.48);
+}
+
+.deposit-preset-grid {
+    margin: 8px 0 14px;
+}
+
+.deposit-preset-grid .preset-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.deposit-preset-grid .preset-btn i {
+    color: #ffd166;
+}
+
+.deposit-conversion-flow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.deposit-conversion-card {
+    min-height: 78px;
+    display: grid;
+    align-content: center;
+    gap: 5px;
+    padding: 14px 16px;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 20px;
+    background: rgba(255,255,255,.045);
+}
+
+.deposit-conversion-card strong {
+    color: #fff;
+    font-size: 1.08rem;
+    font-weight: 950;
+}
+
+.deposit-conversion-card--accent {
+    border-color: rgba(86, 240, 176, .24);
+    background: rgba(86, 240, 176, .075);
+}
+
+.deposit-arrow {
+    display: none;
+}
+
+.deposit-rate-preview {
+    min-height: 38px !important;
+    margin-bottom: 14px;
+    justify-content: center;
+    font-size: .82rem;
+}
+
+.deposit-choice-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border: 1px solid rgba(35,228,255,.16);
+    border-radius: 16px;
+    background: rgba(35,228,255,.07);
+}
+
+.deposit-choice-summary strong {
+    color: #fff;
+    font-weight: 950;
+}
+
+.deposit-empty-state {
+    display: grid;
+    place-items: center;
+    gap: 8px;
+    padding: 28px 14px;
+    border: 1px dashed rgba(255,255,255,.14);
+    border-radius: 18px;
+    color: rgba(255,255,255,.56);
+    text-align: center;
+    font-weight: 800;
+}
+
+.btn-info-instructions {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 12px;
+    background: rgba(255,255,255,.06);
+    color: rgba(255,255,255,.78);
+    font-size: .82rem;
+    font-weight: 850;
+}
+
+.btn-info-instructions:hover {
+    border-color: rgba(35,228,255,.35);
+    background: rgba(35,228,255,.09);
+    color: #fff;
+}
+
+.instructions-box {
+    margin-bottom: 12px;
+    padding: 14px 16px;
+    color: rgba(255,255,255,.74);
+    font-size: .9rem;
+    line-height: 1.55;
+}
+
+.instructions-box h1,
+.instructions-box h2,
+.instructions-box h3 {
+    margin: 0 0 8px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 900;
+}
+
+.instructions-box p {
+    margin: 0 0 8px;
+}
+
+.payment-method-item {
+    min-height: 70px;
+    display: grid !important;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    text-align: left;
+}
+
+.method-badge {
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.08);
+    color: rgba(255,255,255,.72);
+    font-size: .72rem;
+    font-weight: 900;
+}
+
+.deposit-actions-row {
+    display: grid;
+    grid-template-columns: minmax(0, 132px) 1fr;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.deposit-back-btn {
+    min-height: 52px;
+    border: 1px solid rgba(255,255,255,.11);
+    border-radius: 17px;
+    background: rgba(255,255,255,.06);
+    color: #fff;
+    font-weight: 800;
+}
+
+.deposit-helper-note {
+    display: none;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.08);
+    background: rgba(255,255,255,.03);
+    color: rgba(255,255,255,.66);
+    font-size: .82rem;
+    line-height: 1.45;
+}
+
+.deposit-helper-note i {
+    color: rgba(255,255,255,.8);
+    margin-top: 2px;
+}
+
+.method-name-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+
+.method-hint {
+    margin-top: 4px;
+    color: rgba(255,255,255,.52);
+    font-size: .76rem;
+    line-height: 1.35;
+}
+
+.method-badge--soft {
+    padding: 4px 7px;
+    background: rgba(255,255,255,.045);
+    color: rgba(255,255,255,.74);
+    font-size: .66rem;
+}
+
+.deposit-info-modal-content {
+    border-radius: 12px !important;
+    border: 1px solid rgba(255,255,255,.08) !important;
+    background: #181818 !important;
+    color: #f4f4f4;
+}
+
+.instructions-box--modal {
+    display: grid;
+    gap: 12px;
+    max-height: min(70vh, 540px);
+    overflow-y: auto;
+    padding: 16px 18px;
+}
+
+.deposit-promo-row {
+    display: grid;
+    grid-template-columns: 1fr 54px;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.deposit-confirm-box {
+    display: grid;
+    gap: 10px;
+}
+
+.deposit-confirm-provider {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    padding: 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.deposit-confirm-provider__logo {
+    width: 84px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.deposit-confirm-provider__img {
+    max-width: 100%;
+    max-height: 32px;
+    object-fit: contain;
+}
+
+.deposit-confirm-provider__meta {
+    min-width: 0;
+    display: grid;
+    gap: 3px;
+}
+
+.deposit-confirm-provider__meta span {
+    color: rgba(255, 255, 255, 0.44);
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.deposit-confirm-provider__meta strong {
+    color: #f5f5f5;
+    font-size: 1.02rem;
+    font-weight: 900;
+}
+
+.deposit-confirm-provider__meta small {
+    color: rgba(255, 255, 255, 0.56);
+    font-size: 0.78rem;
+    line-height: 1.35;
+}
+
+.deposit-confirm-box .summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.deposit-confirm-box .summary-row span {
+    color: rgba(255, 255, 255, 0.62);
+}
+
+.deposit-confirm-box .summary-row strong {
+    color: #f5f5f5;
+    font-weight: 850;
+}
+
+.summary-row--total {
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,.1);
+}
+
+.summary-row--total strong {
+    color: #23e4ff;
+    font-size: 1.08rem;
+}
+
+.summary-row--coins strong {
+    color: #56f0b0;
+}
+
+.promo-feedback.is-error {
+    border-color: rgba(255,77,109,.25) !important;
+    background: rgba(255,77,109,.08) !important;
+    color: #ff7890 !important;
+}
+
+@media (max-width: 680px) {
+    .deposit-currency-grid,
+    .deposit-pay-editor,
+    .deposit-conversion-flow {
+        grid-template-columns: 1fr;
+    }
+
+    .deposit-arrow {
+        margin: 0 auto;
+    }
+}
+
+/* ===== Awesome Minimal Footer + Deposit ===== */
+.glass-footer {
+    background: #0d0d0d;
+    border-top: 1px solid rgba(255, 255, 255, 0.075);
+    padding: 18px 0 20px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.glass-footer::before {
+    display: none;
+}
+
+.footer-grid {
+    gap: 28px;
+}
+
+.footer-heading {
+    margin-bottom: 12px;
+    color: rgba(255, 255, 255, 0.48);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0;
+}
+
+.footer-nav-link,
+.footer-user-text {
+    color: rgba(255, 255, 255, 0.44) !important;
+    font-size: 0.88rem;
+}
+
+.footer-nav-link:hover {
+    color: rgba(255, 255, 255, 0.82) !important;
+    transform: none;
+}
+
+.footer-social-link-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.045);
+    border-color: rgba(255, 255, 255, 0.085);
+    color: rgba(255, 255, 255, 0.66) !important;
+}
+
+.footer-social-link-icon:hover {
+    background: rgba(255, 255, 255, 0.075);
+    color: #fff !important;
+    transform: none;
+    box-shadow: none;
+}
+
+
+.footer-bottom {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top-color: rgba(255, 255, 255, 0.075);
+}
+
+.app-toast {
+    border-radius: 8px;
+    background: rgba(24, 24, 24, 0.96);
+    border-color: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.32);
+}
+
+.deposit-dialog {
+    max-width: 760px;
+}
+
+.deposit-modal-content,
+.deposit-modal-v2 {
+    border-radius: 22px !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    background:
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.055), transparent 24%),
+        linear-gradient(180deg, rgba(31, 31, 34, 0.985), rgba(20, 20, 22, 0.995)) !important;
+    color: #f4f4f4;
+    backdrop-filter: blur(16px) saturate(1.08) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(1.08) !important;
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.52) !important;
+}
+
+.modal-backdrop.show {
+    opacity: .72;
+}
+
+.deposit-modal-v2 .deposit-modal-header {
+    padding: 18px 20px 8px;
+}
+
+.deposit-modal-title {
+    color: #f5f5f5;
+    font-size: 1.08rem;
+    font-weight: 850;
+}
+
+.deposit-modal-title .text-info,
+.deposit-modal-title i {
+    color: rgba(255, 255, 255, 0.76) !important;
+}
+
+.deposit-modal-subtitle {
+    color: rgba(255, 255, 255, 0.46);
+    font-size: 0.78rem;
+    font-weight: 650;
+}
+
+.deposit-modal-v2 .deposit-modal-body,
+.deposit-modal-body {
+    padding: 12px 20px 20px !important;
+}
+
+.deposit-stepper {
+    gap: 8px;
+    margin-bottom: 16px !important;
+}
+
+.deposit-stepper span {
+    height: 6px !important;
+    min-height: 6px !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.deposit-stepper span.active {
+    background: rgba(255, 255, 255, 0.78) !important;
+    box-shadow: none;
+}
+
+.deposit-step-panel {
+    animation: none;
+}
+
+.deposit-step-head {
+    margin-bottom: 12px;
+}
+
+.deposit-step-head span,
+.deposit-quick-title,
+.deposit-section-label {
+    color: rgba(255, 255, 255, 0.42) !important;
+    font-size: 0.68rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0 !important;
+}
+
+.deposit-step-head strong {
+    color: #f5f5f5;
+    font-size: 0.98rem;
+    font-weight: 850;
+}
+
+.deposit-pay-editor {
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.deposit-amount-card,
+.deposit-currency-current,
+.deposit-currency-option,
+.deposit-loading-card,
+.deposit-conversion-card,
+.deposit-choice-summary,
+.deposit-empty-state,
+.instructions-box,
+.deposit-summary-box,
+.deposit-confirm-box,
+.deposit-modal-content .admin-input,
+.deposit-modal-content input,
+.deposit-modal-content select {
+    border-radius: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.085) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    box-shadow: none !important;
+}
+
+.deposit-amount-card,
+.deposit-currency-current {
+    min-height: 72px;
+    padding: 12px 14px;
+}
+
+.deposit-amount-card span,
+.deposit-currency-current span,
+.deposit-conversion-card span,
+.deposit-choice-summary span {
+    color: rgba(255, 255, 255, 0.42);
+    letter-spacing: 0;
+}
+
+.deposit-amount-card input {
+    color: #f5f5f5 !important;
+    font-size: 1.65rem;
+    font-weight: 850;
+}
+
+.deposit-currency-current strong {
+    color: #f5f5f5;
+    font-size: 1.22rem;
+    font-weight: 850;
+}
+
+.deposit-currency-current i {
+    color: rgba(255, 255, 255, 0.42);
+}
+
+.deposit-currency-grid {
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.deposit-currency-option {
+    min-height: 50px;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.deposit-currency-option:hover,
+.deposit-currency-option.active {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    background: rgba(255, 255, 255, 0.075) !important;
+    transform: none;
+}
+
+.deposit-currency-option strong {
+    font-size: 0.9rem;
+    font-weight: 850;
+}
+
+.deposit-currency-option span,
+.deposit-loading-card {
+    color: rgba(255, 255, 255, 0.46);
+}
+
+.deposit-preset-grid {
+    margin: 8px 0 12px;
+}
+
+.preset-sums-grid .preset-btn,
+.deposit-preset-grid .preset-btn {
+    min-height: 46px;
+    border-radius: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.085) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: rgba(255, 255, 255, 0.82) !important;
+    font-weight: 800;
+    box-shadow: none !important;
+}
+
+.preset-sums-grid .preset-btn:hover,
+.preset-sums-grid .preset-btn.active,
+.deposit-preset-grid .preset-btn:hover,
+.deposit-preset-grid .preset-btn.active {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    background: rgba(255, 255, 255, 0.075) !important;
+    transform: none;
+}
+
+.deposit-preset-grid .preset-btn i {
+    color: rgba(255, 255, 255, 0.58);
+}
+
+.deposit-conversion-flow {
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.deposit-conversion-card {
+    min-height: 70px;
+    padding: 12px 14px;
+}
+
+.deposit-conversion-card strong,
+.deposit-choice-summary strong {
+    color: #f5f5f5;
+    font-size: 1rem;
+    font-weight: 850;
+}
+
+.deposit-conversion-card--accent {
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    background: rgba(255, 255, 255, 0.055) !important;
+}
+
+.deposit-choice-summary {
+    padding: 11px 12px;
+    margin-bottom: 10px;
+}
+
+.btn-info-instructions,
+.deposit-back-btn,
+.deposit-promo-row .admin-btn {
+    border-radius: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.085) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    box-shadow: none !important;
+}
+
+.btn-info-instructions:hover,
+.deposit-back-btn:hover {
+    border-color: rgba(255, 255, 255, 0.18) !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+}
+
+.btn-deposit-next {
+    min-height: 50px;
+    border-radius: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.78) !important;
+    background: #f1f1f1 !important;
+    color: #111 !important;
+    box-shadow: none !important;
+    font-weight: 850;
+}
+
+.btn-deposit-next:hover {
+    background: #fff !important;
+    transform: none;
+}
+
+.payment-method-item {
+    min-height: 62px;
+    border-radius: 8px !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.085) !important;
+}
+
+.payment-method-item:hover,
+.payment-method-item.active {
+    background: rgba(255, 255, 255, 0.075) !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+.method-badge {
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.62);
+}
+
+.summary-row--total strong,
+.summary-row--coins strong {
+    color: #f5f5f5;
+}
+
+.promo-feedback {
+    border-radius: 8px !important;
+}
+
+/* ===== Deposit modal calmer finish ===== */
+.deposit-modal-content,
+.deposit-modal-v2 {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 22px 56px rgba(0, 0, 0, 0.44) !important;
+}
+
+.deposit-amount-card,
+.deposit-currency-current,
+.deposit-currency-option,
+.deposit-loading-card,
+.deposit-conversion-card,
+.deposit-choice-summary,
+.deposit-empty-state,
+.instructions-box,
+.deposit-summary-box,
+.deposit-confirm-box,
+.payment-method-item {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.032)) !important;
+}
+
+.deposit-conversion-card--accent,
+.deposit-currency-option:hover,
+.deposit-currency-option.active,
+.payment-method-item:hover,
+.payment-method-item.active {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.05)) !important;
+}
+
+/* ===== Deposit overflow and control finish ===== */
+.deposit-modal-content,
+.deposit-modal-v2 {
+    overflow: visible !important;
+}
+
+.deposit-pay-editor {
+    align-items: stretch !important;
+}
+
+/* ===== Payment brand cards ===== */
+.payment-method-item {
+    grid-template-columns: 96px minmax(0, 1fr) auto !important;
+    gap: 14px !important;
+    min-height: 88px !important;
+    padding: 12px 14px !important;
+}
+
+.method-logo-box {
+    width: 96px;
+    min-width: 96px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+}
+
+.method-logo-img {
+    max-width: 100%;
+    max-height: 34px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.method-logo-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 1.15rem;
+}
+
+.method-meta {
+    min-width: 0;
+}
+
+.method-name {
+    color: #f5f5f5;
+    font-size: 1.02rem;
+    font-weight: 900;
+}
+
+.method-limits {
+    margin-top: 2px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.method-hint {
+    margin-top: 6px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.77rem;
+    line-height: 1.35;
+}
+
+.method-fee-box {
+    min-width: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.method-fee-box span,
+.payment-method-item > .method-badge:last-child {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 62px;
+    min-height: 34px;
+    padding: 0 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 0.9rem;
+    font-weight: 900;
+}
+
+@media (max-width: 680px) {
+    .deposit-confirm-provider {
+        grid-template-columns: 1fr;
+    }
+
+    .deposit-confirm-provider__logo {
+        width: 100%;
+    }
+
+    .payment-method-item {
+        grid-template-columns: 72px minmax(0, 1fr) !important;
+    }
+
+    .method-logo-box {
+        width: 72px;
+        min-width: 72px;
+        height: 52px;
+        padding: 8px 10px;
+    }
+
+    .method-fee-box {
+        grid-column: 2 / 3;
+        justify-content: flex-start;
+        margin-top: 8px;
+    }
+}
+
+.deposit-amount-card {
+    grid-template-rows: auto minmax(34px, 1fr) !important;
+    align-content: start !important;
+    row-gap: 8px !important;
+}
+
+.deposit-amount-card input {
+    min-height: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    line-height: 1.2 !important;
+}
+
+.deposit-currency-menu {
+    position: relative;
+    z-index: 8;
+    width: 100%;
+}
+
+.deposit-currency-menu.open {
+    display: grid !important;
+}
+
+.deposit-loading-card,
+.deposit-loading-card--error {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+}
+
+.deposit-loading-card--error {
+    display: inline-grid !important;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    justify-content: center;
+    justify-items: center;
+    gap: 8px;
+    padding: 10px 12px !important;
+}
+
+.deposit-loading-card--error span {
+    min-width: 0;
+}
+
+.deposit-currency-current i,
+.deposit-loading-card--error .fa-rotate-right {
+    width: 26px;
+    height: 26px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.065);
+    color: inherit;
+    line-height: 1;
+}
+
+.deposit-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+/* ===== Deposit input and arrows refinement ===== */
+.deposit-modal-content input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.deposit-modal-content input[type="number"]::-webkit-outer-spin-button,
+.deposit-modal-content input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.deposit-amount-card {
+    overflow: hidden;
+}
+
+.deposit-amount-card input {
+    min-width: 0;
+    height: auto !important;
+    padding: 0 0 2px !important;
+    font-size: clamp(1.25rem, 3.2vw, 1.72rem) !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.02em;
+}
+
+.deposit-currency-current {
+    grid-template-columns: 1fr 34px !important;
+}
+
+.deposit-currency-current i,
+.deposit-modal-content .fa-chevron-down,
+.deposit-modal-content .fa-chevron-right,
+.deposit-modal-content .fa-chevron-left,
+.deposit-modal-content .fa-arrow-right,
+.deposit-modal-content .fa-arrow-left {
+    width: 30px !important;
+    height: 30px !important;
+    display: inline-grid !important;
+    place-items: center !important;
+    border-radius: 9px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    background: rgba(255, 255, 255, 0.055) !important;
+    color: rgba(255, 255, 255, 0.76) !important;
+    font-size: 0.78rem !important;
+    line-height: 1 !important;
+    box-shadow: none !important;
+}
+
+.deposit-modal-content .btn-close {
+    width: 34px;
+    height: 34px;
+    padding: 0 !important;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: rgba(255, 255, 255, 0.04) !important;
+    background-position: center;
+    background-size: 11px;
+    opacity: 0.78;
+    box-shadow: none;
+}
+
+.deposit-modal-content .btn-close:hover {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+/* ===== Deposit step 3 cleanup ===== */
+.deposit-promo-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 52px;
+    gap: 10px;
+    align-items: stretch;
+    margin-bottom: 12px;
+}
+
+.deposit-promo-row .admin-input,
+.deposit-promo-row input {
+    min-height: 46px !important;
+    padding: 0 14px !important;
+    font-size: 1rem !important;
+    color: #f5f5f5 !important;
+    background: #202020 !important;
+}
+
+.deposit-promo-row .admin-btn {
+    min-height: 46px;
+    min-width: 52px;
+    padding: 0 !important;
+}
+
+.promo-feedback {
+    margin-bottom: 12px;
+    padding: 10px 12px !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: rgba(255, 255, 255, 0.86) !important;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.deposit-confirm-box {
+    padding: 14px 14px 12px !important;
+    border-radius: 12px !important;
+    background: #202020 !important;
+}
+
+.deposit-confirm-provider {
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(255, 255, 255, 0.075);
+}
+
+.deposit-confirm-provider__logo {
+    width: 82px;
+    height: 56px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.deposit-confirm-provider__img {
+    max-width: 54px;
+    max-height: 26px;
+}
+
+.deposit-confirm-provider__meta {
+    gap: 4px;
+}
+
+.deposit-confirm-provider__meta span {
+    color: rgba(255, 255, 255, 0.48);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.deposit-confirm-provider__meta strong {
+    font-size: 1.12rem;
+    line-height: 1.15;
+}
+
+.deposit-confirm-provider__meta small {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.86rem;
+    line-height: 1.35;
+}
+
+.deposit-confirm-box .summary-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    min-height: 44px;
+    padding: 8px 2px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.deposit-confirm-box .summary-row span {
+    color: rgba(255, 255, 255, 0.66);
+    font-size: 0.95rem;
+}
+
+.deposit-confirm-box .summary-row strong {
+    color: #f5f5f5;
+    font-size: 1rem;
+    font-weight: 900;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.deposit-confirm-box .summary-row:last-of-type {
+    border-bottom: 0;
+}
+
+.summary-row--total,
+.summary-row--coins {
+    margin-top: 8px;
+    padding: 12px 14px !important;
+    border: 0 !important;
+    border-radius: 12px;
+}
+
+.summary-row--total {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.04));
+}
+
+.summary-row--coins {
+    margin-top: 8px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.022));
+}
+
+.summary-row--total span,
+.summary-row--coins span {
+    color: rgba(255, 255, 255, 0.82) !important;
+    font-weight: 800;
+}
+
+.summary-row--total strong,
+.summary-row--coins strong {
+    font-size: 1.08rem !important;
+    color: #ffffff !important;
+}
+
+#summaryPromoRow strong {
+    color: #f0f0f0;
+}
+
+.deposit-step-panel .deposit-actions {
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.deposit-step-panel .deposit-actions .deposit-back-btn,
+.deposit-step-panel .deposit-actions .btn-deposit-next {
+    width: 100%;
+    min-height: 50px;
+}
+
+@media (max-width: 680px) {
+    .deposit-promo-row {
+        grid-template-columns: 1fr;
+    }
+
+    .deposit-promo-row .admin-btn {
+        min-width: 0;
+    }
+
+    .deposit-confirm-provider {
+        grid-template-columns: 1fr;
+        justify-items: start;
+    }
+
+    .deposit-confirm-provider__logo {
+        width: 72px;
+        height: 50px;
+    }
+
+    .deposit-confirm-box .summary-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .deposit-confirm-box .summary-row strong {
+        text-align: left;
+        white-space: normal;
+    }
+
+    .deposit-step-panel .deposit-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== Footer + legal support refresh ===== */
+.footer-grid--split {
+    grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.65fr);
+    gap: 40px;
+}
+
+.footer-brand-column,
+.footer-links-column {
+    min-width: 0;
+}
+
+.footer-site-name {
+    color: #fff;
+    font-size: clamp(1.35rem, 2vw, 1.8rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+}
+
+.footer-site-text {
+    max-width: 620px;
+    margin-bottom: 14px;
+    line-height: 1.7;
+}
+
+.footer-support-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.footer-support-link:hover {
+    color: #fff;
+}
+
+.footer-social-list--left {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+.footer-links-column {
+    justify-self: end;
+    width: 100%;
+    max-width: 280px;
+}
+
+.footer-links-stack {
+    display: grid;
+    gap: 6px;
+}
+
+.footer-links-column .footer-heading {
+    color: rgba(255, 255, 255, 0.56);
+    margin-bottom: 14px;
+}
+
+.footer-links-column .footer-nav-link {
+    padding: 5px 0;
+    color: rgba(255, 255, 255, 0.72) !important;
+}
+
+.footer-links-column .footer-nav-link:hover {
+    color: #fff !important;
+}
+
+.deposit-offer-check {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.026));
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.deposit-offer-check input {
+    width: 18px;
+    height: 18px;
+    min-height: 18px !important;
+    margin: 2px 0 0;
+    accent-color: #f4f4f4;
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.18));
+    cursor: pointer;
+}
+
+.deposit-offer-check a {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+#depositModal .deposit-dialog,
+#depositInstructionsModal .deposit-dialog {
+    max-width: 780px;
+    min-height: calc(100vh - 1.5rem);
+    display: flex;
+    align-items: center;
+    margin: .75rem auto !important;
+}
+
+#depositModal .modal-content .modal-header,
+#depositInstructionsModal .modal-content .modal-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+#depositModal .modal-content .modal-footer,
+#depositInstructionsModal .modal-content .modal-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+#depositModal .deposit-modal-content .admin-input,
+#depositModal .deposit-modal-content input,
+#depositModal .deposit-modal-content select,
+#depositInstructionsModal .deposit-info-modal-content .admin-input,
+#depositInstructionsModal .deposit-info-modal-content input,
+#depositInstructionsModal .deposit-info-modal-content select {
+    background: rgba(255, 255, 255, 0.055) !important;
+}
+
+#depositModal .deposit-modal-content,
+#depositInstructionsModal .deposit-info-modal-content {
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+}
+
+#depositModal .deposit-modal-content::-webkit-scrollbar,
+#depositInstructionsModal .deposit-info-modal-content::-webkit-scrollbar {
+    width: 10px;
+}
+
+#depositModal .deposit-modal-content::-webkit-scrollbar-track,
+#depositInstructionsModal .deposit-info-modal-content::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 999px;
+}
+
+#depositModal .deposit-modal-content::-webkit-scrollbar-thumb,
+#depositInstructionsModal .deposit-info-modal-content::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+}
+
+.deposit-step-head--promo {
+    margin-top: 2px;
+}
+
+.deposit-public-promos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 6px;
+}
+
+.deposit-public-promo {
+    min-height: 50px;
+    display: inline-grid;
+    gap: 2px;
+    align-content: center;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+    color: rgba(255, 255, 255, 0.92);
+    transition: .18s ease;
+}
+
+.deposit-public-promo:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+    transform: translateY(-1px);
+}
+
+.deposit-public-promo strong {
+    font-size: 0.86rem;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+}
+
+.deposit-public-promo span {
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    #depositModal .deposit-dialog,
+    #depositInstructionsModal .deposit-dialog {
+        margin: 12px auto !important;
+    }
+
+    .deposit-offer-check {
+        padding: 11px 12px;
+        font-size: 0.86rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .footer-grid--split {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .footer-links-column {
+        justify-self: start;
+        max-width: none;
+    }
+}

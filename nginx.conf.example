@@ -1,0 +1,33 @@
+# Add these rules inside the server block for the Awesome website.
+root /var/www/awesome;
+index index.php;
+
+# Never expose secrets, runtime data, source-only files, backups or VCS metadata.
+location ~ ^/(?:config(?:\..*)?\.json|\.env(?:\..*)?|\.user\.ini|runtime-error\.log)$ {
+    deny all;
+    return 404;
+}
+
+location ~ ^/(?:src|data|tools|views|modules/shop/cache)(?:/|$) {
+    deny all;
+    return 404;
+}
+
+location ~ (^|/)\.(?!well-known(?:/|$)) {
+    deny all;
+    return 404;
+}
+
+location / {
+    try_files $uri $uri/ /index.php?$query_string;
+}
+
+location = /index.php {
+    include fastcgi_params;
+    fastcgi_param SCRIPT_FILENAME $document_root/index.php;
+    fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+}
+
+location ~ \.php$ {
+    return 404;
+}

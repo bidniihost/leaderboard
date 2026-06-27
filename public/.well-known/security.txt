@@ -1,0 +1,4 @@
+Contact: https://awesome.cshost.site/ru/legal?section=contacts
+Expires: 2027-06-19T00:00:00Z
+Preferred-Languages: ru, en, uk, pl
+Canonical: https://awesome.cshost.site/.well-known/security.txt

@@ -1,0 +1,207 @@
+.legal-page {
+    padding: 42px 0 70px;
+}
+
+.legal-hero {
+    margin-bottom: 28px;
+    padding: 28px 30px;
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.08), transparent 32%),
+        rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+}
+
+.legal-hero__eyebrow {
+    color: rgba(255, 255, 255, 0.44);
+    font-size: 0.74rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.legal-hero h1 {
+    margin: 0 0 12px;
+    color: #fff;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 950;
+    letter-spacing: -0.05em;
+}
+
+.legal-hero p {
+    max-width: 760px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.66);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.legal-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.legal-sidebar {
+    position: sticky;
+    top: 108px;
+    padding: 18px;
+    border-radius: 22px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+}
+
+.legal-sidebar__title {
+    margin-bottom: 14px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 900;
+}
+
+.legal-sidebar__link {
+    display: block;
+    margin-bottom: 8px;
+    padding: 13px 16px;
+    border-radius: 14px;
+    color: rgba(255, 255, 255, 0.66);
+    text-decoration: none;
+    font-weight: 800;
+    transition: 0.18s ease;
+}
+
+.legal-card__eyebrow {
+    display: none;
+}
+
+.legal-sidebar__link:hover,
+.legal-sidebar__link.is-active {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    transform: translateX(2px);
+}
+
+.legal-content {
+    display: grid;
+    gap: 18px;
+}
+
+.legal-card {
+    padding: 24px;
+    border-radius: 24px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.2);
+}
+
+.legal-card__eyebrow {
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.42);
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.legal-card h2 {
+    margin: 0 0 14px;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+}
+
+.legal-card p,
+.legal-list li {
+    color: rgba(255, 255, 255, 0.74);
+    font-size: 0.98rem;
+    line-height: 1.8;
+}
+
+.legal-card p:last-child {
+    margin-bottom: 0;
+}
+
+.legal-card a {
+    color: #fff;
+}
+
+.legal-list {
+    margin: 0 0 14px;
+    padding-left: 20px;
+}
+
+.legal-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.legal-contact-box {
+    padding: 18px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+}
+
+.legal-contact-box strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 900;
+}
+
+.legal-contact-box a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+}
+
+@media (max-width: 992px) {
+    .legal-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .legal-sidebar {
+        position: static;
+        padding: 14px;
+    }
+
+    .legal-sidebar__link {
+        grid-template-columns: 30px minmax(0, 1fr);
+    }
+
+    .legal-contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .legal-page {
+        padding: 24px 0 48px;
+    }
+
+    .legal-hero,
+    .legal-card {
+        padding: 20px 18px;
+        border-radius: 20px;
+    }
+
+    .legal-hero h1 {
+        font-size: 1.7rem;
+    }
+
+    .legal-hero p,
+    .legal-card p,
+    .legal-list li {
+        font-size: 0.92rem;
+        line-height: 1.65;
+    }
+}

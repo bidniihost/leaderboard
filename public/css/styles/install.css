@@ -1,0 +1,478 @@
+/* Compact dark installation flow. */
+:root {
+    --font-family: var(--font-main, 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    --card-border-radius: 22px;
+    --button-border-radius: 13px;
+    --backdrop-blur: 16px;
+    --transition-smooth: all 0.18s ease;
+    
+    /* Dark Theme - ВЫСОКИЙ КОНТРАСТ */
+    --bg-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.045), transparent 34%),
+        linear-gradient(180deg, #030303 0%, #090909 55%, #030303 100%);
+    --text-color: #ffffff;
+    --text-color-muted: #969696;
+    --card-bg-color: rgba(12, 12, 12, 0.97);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --accent-color: #e8e4dc;
+    --success-color: #30D158;
+    --danger-color: #FF453A;
+    --input-bg-color: #171717;
+    --step-dot-bg: rgba(255, 255, 255, 0.1);
+    --step-dot-color: #ffffff;
+    --step-line-bg: rgba(255, 255, 255, 0.15);
+    --shadow-color: rgba(0, 0, 0, 0.8);
+}
+
+body.install-body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 22px 16px;
+    font-family: var(--font-family);
+    background: var(--bg-image);
+    color: var(--text-color);
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow-x: hidden;
+}
+
+.install-container {
+    background: var(--card-bg-color);
+    backdrop-filter: blur(var(--backdrop-blur));
+    border: 1px solid var(--border-color);
+    border-radius: var(--card-border-radius);
+    padding: 1.85rem 2rem 2rem;
+    max-width: 780px;
+    width: 100%;
+    background: linear-gradient(180deg, #101010, #0a0a0a);
+    box-shadow: 0 26px 80px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255,255,255,.035);
+    animation: container-appear 0.28s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.install-container > * {
+    position: relative;
+    z-index: 1;
+}
+
+.install-mark {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1.4rem;
+    display: grid;
+    place-items: center;
+    border-radius: 22px;
+    color: #050608;
+    background: linear-gradient(135deg, #f4f1eb, #bdb9b1);
+    box-shadow: 0 18px 52px rgba(0,0,0,.34);
+    font-size: 1.55rem;
+}
+
+.install-logo {
+    text-align: center;
+    margin-bottom: 0.8rem;
+}
+
+.install-logo img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    display: inline-block;
+    filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.35));
+}
+
+.install-language-kicker {
+    margin-bottom: 8px;
+    color: rgba(255,255,255,0.42);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+@keyframes container-appear {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Шаги */
+.step-indicator {
+    display: flex;
+    justify-content: space-between;
+    max-width: 430px;
+    margin: 0 auto 1.65rem;
+    position: relative;
+    gap: 8px;
+}
+
+.step-indicator::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 1px;
+    background: var(--step-line-bg);
+    z-index: 0;
+    transform: translateY(-50%);
+}
+
+.step-dot {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--step-dot-color);
+    font-size: 0.78rem;
+    font-weight: 800;
+    position: relative;
+    z-index: 1;
+    border: 1px solid var(--border-color);
+}
+
+.step-dot.active {
+    background: linear-gradient(135deg, #f0ede7, #bdb9b1);
+    color: #111;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 4px rgba(255,255,255,.045);
+}
+
+.step-dot.completed {
+    background: var(--success-color);
+    color: #fff;
+    border-color: var(--success-color);
+}
+
+/* Тексты */
+.install-title {
+    color: var(--text-color);
+    text-align: center;
+    margin-bottom: 0.55rem;
+    font-weight: 800;
+    font-size: clamp(1.65rem, 4vw, 2rem);
+    letter-spacing: -0.03em;
+}
+
+.install-desc {
+    color: var(--text-color-muted);
+    text-align: center;
+    margin: 0 auto 1.5rem;
+    max-width: 560px;
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+.install-form-stack {
+    display: grid;
+    gap: 0.72rem;
+}
+
+.install-field-card {
+    padding: 0.9rem;
+    border-radius: 15px;
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.07);
+}
+
+.install-actions {
+    gap: 0.85rem;
+}
+
+/* Поля ввода (Инпуты) */
+.install-container .form-label {
+    display: block;
+    color: var(--text-color); /* Сделал заголовки инпутов ярко-белыми */
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 0.88rem;
+}
+
+.install-container .form-control,
+.install-container .form-select {
+    background: var(--input-bg-color) !important;
+    border: 1px solid var(--border-color) !important;
+    color: #ffffff !important; /* Текст внутри инпута всегда белый */
+    border-radius: 11px;
+    padding: 0.78rem 0.88rem;
+    font-size: 0.92rem;
+    width: 100%;
+    box-sizing: border-box;
+    transition: var(--transition-smooth);
+}
+
+/* Фикс текста в плейсхолдерах */
+.install-container .form-control::placeholder {
+    color: #666 !important;
+}
+
+.install-container .form-control:focus {
+    border-color: var(--accent-color) !important;
+    background: #1c1c1c !important;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.08);
+}
+
+/* Подсказки под инпутами */
+.install-container .text-muted,
+.install-container small {
+    color: var(--text-color-muted) !important;
+    font-size: 0.78rem;
+    display: block;
+    margin-top: 0.35rem;
+    padding-left: 4px;
+}
+
+/* Сетка языков */
+.language-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin: 1.35rem 0;
+    width: 100%;
+}
+
+.language-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 7px;
+    padding: 0.9rem;
+    min-height: 112px;
+    background: #141414;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    color: var(--text-color);
+    text-align: left;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    margin: 0 !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.language-btn > * {
+    position: relative;
+    z-index: 1;
+}
+
+.language-btn:hover {
+    border-color: rgba(255,255,255,0.16);
+    background: #191919;
+    transform: translateY(-2px);
+}
+
+.language-btn.selected {
+    background: #1d1d1d !important;
+    color: #fff !important;
+    border-color: rgba(255,255,255,0.42);
+    box-shadow: 0 12px 28px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+.language-btn.selected::after {
+    content: "✓";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #111;
+    background: #ece8df;
+    font-size: 0.72rem;
+    font-weight: 900;
+}
+
+.language-btn strong {
+    font-size: 0.98rem;
+    font-weight: 800;
+}
+
+.language-btn small {
+    margin: 0;
+    padding: 0;
+    color: rgba(255,255,255,0.62) !important;
+    font-size: 0.76rem;
+    line-height: 1.35;
+}
+
+.language-btn.selected small {
+    color: rgba(255,255,255,0.84) !important;
+}
+
+.language-btn__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 25px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.language-btn.selected .language-btn__badge {
+    background: #ece8df;
+    color: #111;
+    border-color: #ece8df;
+}
+
+@media (max-width: 900px) and (min-width: 481px) {
+    .language-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .language-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+    .language-btn {
+        padding: 1rem;
+        min-height: 60px;
+    }
+}
+
+/* Кнопки Навигации */
+
+/* Steam верификация */
+.verification-result {
+    display: none;
+    text-align: center;
+    padding: 1rem;
+    border-radius: var(--button-border-radius);
+    margin-bottom: 1rem;
+    border: 1px solid var(--border-color);
+    background: var(--input-bg-color);
+}
+
+.verification-result.verification-success {
+    border-color: var(--success-color);
+    background: color-mix(in srgb, #000000 10%, var(--input-bg-color));
+}
+
+.verification-result.verification-failed {
+    border-color: var(--danger-color);
+    background: color-mix(in srgb, var(--danger-color) 10%, var(--input-bg-color));
+}
+
+.verification-result .verified-avatar {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    margin: 0 auto 0.75rem;
+    border: 3px solid var(--success-color);
+    display: block;
+}
+
+.verification-result p {
+    color: var(--text-color);
+    margin: 0;
+}
+
+.verification-result .verification-success p,
+.verification-success #verificationText {
+    color: var(--success-color);
+    font-weight: 600;
+}
+
+.verification-failed #verificationText {
+    color: var(--danger-color);
+    font-weight: 600;
+}
+
+/* Кнопка проверки Steam */
+.install-container .btn-warning {
+    background: linear-gradient(135deg, #292929, #1c1c1c) !important;
+    color: #fff !important;
+    border: 1px solid rgba(255,255,255,.16) !important;
+    box-shadow: 0 14px 30px rgba(0,0,0,.28);
+}
+
+.install-container .btn-warning:hover {
+    background: linear-gradient(135deg, #383838, #242424) !important;
+}
+
+.install-container .btn {
+    padding: 0.78rem 1.25rem;
+    border-radius: 11px;
+    font-size: 0.88rem;
+    font-weight: 750;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition-smooth);
+}
+
+.install-container .btn-primary {
+    background: linear-gradient(135deg, #eeeae2, #bdb9b1);
+    color: #111;
+}
+
+.install-container .btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+
+.install-container .btn-success {
+    background: linear-gradient(135deg, #29c877, #74e0a3);
+    color: #0b1210;
+}
+
+.install-container .btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.2);
+}
+
+.install-finish-icon {
+    font-size: 4.4rem;
+    filter: drop-shadow(0 18px 36px rgba(48, 209, 88, 0.18));
+}
+
+.install-finish-title {
+    font-size: 2.7rem;
+}
+
+.install-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+.install-contact-grid .btn {
+    min-height: 62px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 500px) {
+    body.install-body { align-items: flex-start; padding: 10px; }
+    .install-container { padding: 1.15rem 0.9rem 1.25rem; border-radius: 17px; }
+    .install-title { font-size: 1.8rem; }
+    .language-grid { grid-template-columns: 1fr; }
+    .language-btn { min-height: 82px; }
+    .step-dot { width: 2rem; height: 2rem; }
+    .install-actions {
+        flex-direction: column-reverse;
+    }
+    .install-actions .btn,
+    .install-contact-grid .btn {
+        width: 100%;
+    }
+    .install-contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
